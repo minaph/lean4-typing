@@ -1,0 +1,85 @@
+{
+  "lessons": [
+    {
+      "id": "palindrome",
+      "title": "inductive Palindrome",
+      "source": "mathlib4-basic",
+      "path": "Mathlib/Data/List/Palindrome.lean",
+      "first": 42,
+      "last": 45,
+      "sha256": "0d864db86e256eb72517e4290a81252ccaac10df4001472873defa73de8b89c7"
+    },
+    {
+      "id": "reverse-eq",
+      "title": "theorem reverse_eq",
+      "source": "mathlib4-basic",
+      "path": "Mathlib/Data/List/Palindrome.lean",
+      "first": 51,
+      "last": 53,
+      "sha256": "5ceb2a03ad27e422bad16a7e3722ab28a62ed4832cbc6001e1daa2f41450d1a4"
+    },
+    {
+      "id": "of-reverse-eq",
+      "title": "theorem of_reverse_eq",
+      "source": "mathlib4-basic",
+      "path": "Mathlib/Data/List/Palindrome.lean",
+      "first": 55,
+      "last": 61,
+      "sha256": "733d8076545774d1c502afef6312cd7ab22f68654cebfd05b54a82467a9a8825"
+    },
+    {
+      "id": "append-reverse",
+      "title": "theorem append_reverse",
+      "source": "mathlib4-basic",
+      "path": "Mathlib/Data/List/Palindrome.lean",
+      "first": 66,
+      "last": 68,
+      "sha256": "743bb23c0db6154693bdc7db7dc5040bbc9d71d7678328bfb3b113649931cab5"
+    },
+    {
+      "id": "even-examples",
+      "title": "example · parity_simps",
+      "source": "mathlib4-basic",
+      "path": "Mathlib/Algebra/Group/Int/Even.lean",
+      "first": 85,
+      "last": 88,
+      "sha256": "935d9ad70874f0f71ac8fa62a043d31f70a40039afe83c2945996839ace764e4"
+    },
+    {
+      "id": "even-mul",
+      "title": "lemma even_mul",
+      "source": "mathlib4-basic",
+      "path": "Mathlib/Algebra/Group/Int/Even.lean",
+      "first": 64,
+      "last": 67,
+      "sha256": "56eb409ea622cf975358fd427d3e161c089026b095779ff9084b10746f9a1206"
+    },
+    {
+      "id": "is-square-sign-iff",
+      "title": "theorem isSquare_sign_iff",
+      "source": "mathlib4-basic",
+      "path": "Mathlib/Algebra/Group/Int/Even.lean",
+      "first": 90,
+      "last": 99,
+      "sha256": "9a97013080e24ed9ec94e037c6b5a907b24197f174ddc55919bfa8fb91d9f0f6"
+    },
+    {
+      "id": "fin2",
+      "title": "inductive Fin2",
+      "source": "mathlib4-basic",
+      "path": "Mathlib/Data/Fin/Fin2.lean",
+      "first": 38,
+      "last": 42,
+      "sha256": "ffbfd5a2d4e32e26c4abaa782ae6392903dc5d4ca48e62e7412e09fd5c32a441"
+    },
+    {
+      "id": "insert-perm",
+      "title": "def insertPerm",
+      "source": "mathlib4-basic",
+      "path": "Mathlib/Data/Fin/Fin2.lean",
+      "first": 82,
+      "last": 89,
+      "sha256": "84cb37395b637d6016a1ea18da8a79dc3c9e37a89765faba1c59babc9950f3a7"
+    }
+  ]
+}

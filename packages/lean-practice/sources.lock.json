@@ -1,0 +1,41 @@
+{
+  "sources": [
+    {
+      "id": "lean4-unicode-input",
+      "repository": "https://github.com/leanprover/vscode-lean4.git",
+      "commit": "ae9dcd79a37a21bcda32ed8994532e06ce1253c9",
+      "path": "lean4-unicode-input/src/abbreviations.json",
+      "blob": "7318c16e3bd71a33e8d158a9bb3abbed36ae13b7",
+      "license": "Apache-2.0",
+      "licensePath": "LICENSE"
+    },
+    {
+      "id": "mathlib4-basic",
+      "repository": "https://github.com/leanprover-community/mathlib4.git",
+      "commit": "788cec44311d33059c33a64c5c1f032cd6768c64",
+      "path": "Mathlib/Data/List/Palindrome.lean",
+      "blob": "a4da835cac6ba8a358c28f5f1e7f76896bd910d1",
+      "license": "Apache-2.0",
+      "licensePath": "LICENSE",
+      "toolchain": {
+        "path": "lean-toolchain",
+        "value": "leanprover/lean4:v4.38.0-rc2",
+        "sha1": "2aaabd8c8fcad3f17281ac6c30d546af058470f3"
+      },
+      "files": [
+        {
+          "path": "Mathlib/Data/List/Palindrome.lean",
+          "blob": "a4da835cac6ba8a358c28f5f1e7f76896bd910d1"
+        },
+        {
+          "path": "Mathlib/Algebra/Group/Int/Even.lean",
+          "blob": "a296b490c10f49664fd8da80bb2a14a89089d40a"
+        },
+        {
+          "path": "Mathlib/Data/Fin/Fin2.lean",
+          "blob": "a8352f15a2c842f3658318f8ac42147f189c957c"
+        }
+      ]
+    }
+  ]
+}

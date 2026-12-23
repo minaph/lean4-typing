@@ -1,0 +1,123 @@
+/* Restored code surface typing treatment, based on the upstream play2 code area. */
+#practice-board {
+  position: relative;
+  overflow: auto;
+  font-family: "Fira Code", monospace;
+  font-variant-ligatures: none;
+}
+#practice-board .code-unit {
+  position: relative;
+  color: inherit;
+}
+#practice-board .code-unit.is-typed {
+  color: #a78bfa;
+}
+#practice-board .code-unit.is-current::before {
+  content: "";
+  display: inline-block;
+  height: 1.18em;
+  margin-right: -3px;
+  vertical-align: -0.2em;
+  border-left: 3px solid #d6bcfa;
+  animation: lean-caret-blink 1s steps(2, start) infinite;
+}
+#practice-board.has-symbol-hint .code-unit.is-current::after {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 30px;
+  vertical-align: -30px;
+}
+#practice-board.has-pending .code-unit.is-current::before {
+  display: none;
+}
+#practice-board .pending-inline {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  color: #d6bcfa;
+  font: inherit;
+}
+#practice-board .pending-inline::after {
+  content: "";
+  display: inline-block;
+  height: 1.18em;
+  margin-left: 1px;
+  vertical-align: -0.2em;
+  border-left: 3px solid #d6bcfa;
+  animation: lean-caret-blink 1s steps(2, start) infinite;
+}
+#practice-board .code-unit.is-error {
+  color: #fff;
+  background: #ef4444;
+}
+#practice-board .code-unit.is-error.is-newline::before {
+  content: "↵";
+  color: #fff;
+  background: #ef4444;
+}
+#practice-board .code-unit.is-current.is-newline::before {
+  content: "↵";
+  display: inline-block;
+  height: 1.18em;
+  border-left: 3px solid #d6bcfa;
+  color: var(--dim, #666571);
+  font-size: 0.75em;
+  animation: lean-caret-blink 1s steps(2, start) infinite;
+}
+#practice-board.at-end #code-content::after {
+  content: "";
+  display: inline-block;
+  height: 1.18em;
+  vertical-align: -0.2em;
+  border-left: 3px solid #d6bcfa;
+  animation: lean-caret-blink 1s steps(2, start) infinite;
+}
+#practice-board .code-unit.is-space.is-current {
+  background: rgb(214 188 250 / 14%);
+}
+.code-tooltip {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  gap: 0.35rem;
+  align-items: baseline;
+  max-width: min(28rem, calc(100% - 1rem));
+  padding: 2px 5px;
+  border: 0;
+  border-radius: 0;
+  background: var(--panel, #18181b);
+  color: var(--text, #eeeeee);
+  box-shadow: none;
+  font: 12px/1.35 "Fira Code", monospace;
+  pointer-events: none;
+  white-space: normal;
+}
+.code-tooltip[hidden] { display: none; }
+#practice-hint {
+  position: absolute;
+  z-index: 4;
+  display: block;
+  max-width: min(22rem, calc(100% - 1rem));
+  padding: 2px 5px;
+  border: 0;
+  border-radius: 0;
+  background: rgb(214 188 250 / 12%);
+  color: #d6bcfa;
+  box-shadow: none;
+  font: 12px/1.35 "Fira Code", monospace;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#practice-hint[hidden] { display: none; }
+#practice-hint .hint-primary { color: #d6bcfa; }
+#practice-hint .hint-input-name { color: #d6bcfa; }
+#practice-board > #pending-display { display: none; }
+@keyframes lean-caret-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  #practice-board .code-unit.is-current::before,
+  #practice-board.at-end #code-content::after,
+  #practice-board .pending-inline::after { animation: none; }
+}
+#practice-board #pending-display.pending-inline { display: inline-block; }
+#practice-board #pending-display[hidden] { display: none !important; }

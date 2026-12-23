@@ -1,0 +1,28 @@
+name: Lean practice
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/lean-practice
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: packages/lean-practice/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: find dist -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/lean-practice-build-1
+      - run: npm run build
+      - run: find dist -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/lean-practice-build-2 && cmp /tmp/lean-practice-build-1 /tmp/lean-practice-build-2
+      - run: npm test
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:e2e
