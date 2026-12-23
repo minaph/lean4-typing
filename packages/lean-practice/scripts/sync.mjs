@@ -20,7 +20,8 @@ for (const source of lock.sources) {
     const bytes = Buffer.from(await response.arrayBuffer());
     if (key === 'blob' && hashBlob(bytes) !== expected) throw new Error(`${source.id}: Git blob mismatch for ${path}`);
     if (key === 'toolchain' && createHash('sha1').update(bytes).digest('hex') !== expected) throw new Error(`${source.id}: toolchain SHA-1 mismatch`);
-    const destination = join(rootPath, key === 'license' ? 'licenses' : 'vendor', source.id, key === 'blob' ? path.split('/').at(-1) : path.split('/').at(-1));
+    const storedPath = key === 'blob' && source.files ? path : path.split('/').at(-1);
+    const destination = join(rootPath, key === 'license' ? 'licenses' : 'vendor', source.id, storedPath);
     await mkdir(dirname(destination), { recursive: true });
     await writeFile(destination, bytes);
   }

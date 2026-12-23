@@ -166,12 +166,16 @@ export function createBoard(root) {
         }
       } else {
         for (let i = Math.max(0, next); i < Math.max(0, current); i++) {
-          spans[i]?.classList.remove('is-typed', 'is-error');
+          spans[i]?.classList.remove('is-typed', 'is-error', 'is-error-space-run');
         }
       }
       if (spans[next]) spans[next].classList.add('is-current');
       current = next;
       (spans[next] ?? spans.at(-1))?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+    for (let i = correctIndex; i < Math.min(next, spans.length); i++) {
+      const inSpaceRun = units[i] === ' ' && ((i > correctIndex && units[i - 1] === ' ') || (i + 1 < next && units[i + 1] === ' '));
+      spans[i].classList.toggle('is-error-space-run', inSpaceRun);
     }
     surface.classList.toggle('at-end', next >= spans.length && run?.phase !== 'done');
     surface.classList.toggle('has-pending', Boolean(pending));

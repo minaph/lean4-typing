@@ -13,7 +13,6 @@ const expectProgress = (page, matcher) => expect.poll(() => progress(page)).toMa
 const pending = page => page.locator('#practice-board .pending-inline');
 
 async function start(page) {
-  await board(page).click();
   await expect(board(page)).toBeFocused();
 }
 
@@ -90,6 +89,20 @@ test('E03: 誤打後の Backspace と Escape は入力名だけを戻し、空�
   await expect(hint(page)).toContainText('all');
 });
 
+test('E03: abcの誤打からBackspaceを二回押して正解境界へ戻る', async ({ page }) => {
+  await openFixture(page, 'abc', [['all', '∀']]);
+  await start(page);
+  await typeKeys(page, ['a', 'x', 'c']);
+  await expectProgress(page, /1\s*\/\s*3/);
+  await expect(page.locator('#code-content .code-unit.is-error')).toHaveCount(2);
+  await page.keyboard.press('Backspace');
+  await page.keyboard.press('Backspace');
+  await expectProgress(page, /1\s*\/\s*3/);
+  await typeKeys(page, ['b', 'c']);
+  await expectProgress(page, /3\s*\/\s*3/);
+  await expect(page.locator('#result-panel')).toBeVisible();
+});
+
 test('E04: 引用符内の文字どおりの \\n と2つの空白を別々に入力する', async ({ page }) => {
   await openFixture(page, 'ℕ\\n  x', [['N', 'ℕ']]);
   await start(page);
@@ -101,24 +114,25 @@ test('E04: 引用符内の文字どおりの \\n と2つの空白を別々に入
   await page.keyboard.press('Space');
   await expectProgress(page, /5\s*\/\s*6/);
   await page.keyboard.press('Backspace');
-  await expectProgress(page, /4\s*\/\s*6/);
-  await typeKeys(page, ['Space', 'x']);
+  await expectProgress(page, /2\s*\/\s*6/);
+  await typeKeys(page, ['n', 'Space', 'Space', 'x']);
   await expectProgress(page, /6\s*\/\s*6/);
 });
 
-test('E04: 実改行は Enter 2回、連続空白は Space 2回で進む', async ({ page }) => {
+test('E04: 実改行は字下げをまとめて越え、Backspaceで改行位置へ戻る', async ({ page }) => {
   await openFixture(page, 'ℕ\n  x', [['N', 'ℕ']]);
   await start(page);
   await typeKeys(page, ['Backslash', 'N', 'Enter']);
   await expectProgress(page, /1\s*\/\s*5/);
   await page.keyboard.press('Enter');
-  await expectProgress(page, /2\s*\/\s*5/);
-  await page.keyboard.press('Space');
-  await expectProgress(page, /3\s*\/\s*5/);
-  await page.keyboard.press('Space');
+  await expectProgress(page, /4\s*\/\s*5/);
+  await page.keyboard.press('Backspace');
+  await expectProgress(page, /1\s*\/\s*5/);
+  await page.keyboard.press('Enter');
   await expectProgress(page, /4\s*\/\s*5/);
   await page.keyboard.press('x');
   await expectProgress(page, /5\s*\/\s*5/);
+  await expect(page.locator('#result-panel')).toBeVisible();
 });
 
 test('E05: 前後の記号を参照しても採点位置を保ち、狭幅で一覧を開閉できる', async ({ page }) => {
@@ -187,6 +201,42 @@ test('E05: α の tooltip と → の現在ヒントが734px・390pxで重なら
       && tooltipBox.y + tooltipBox.height > hintBox.y;
     expect(overlaps, `tooltip and hint overlap at ${width}px`).toBe(false);
   }
+});
+
+test('E05: Symbolsを閉じると未確定入力名を保ったまま面へ戻る', async ({ page }) => {
+  await openFixture(page, 'αb', [['alpha', 'α']]);
+  await start(page);
+  await typeKeys(page, ['Backslash', 'a', 'l']);
+  await expect(pending(page)).toContainText('\\al');
+  await expectProgress(page, /0\s*\/\s*2/);
+
+  await page.getByRole('button', { name: 'Symbols' }).click();
+  await expect(page.locator('#symbol-dialog')).toBeVisible();
+  await expect(page.locator('#app')).toHaveAttribute('data-phase', 'paused');
+  await page.locator('#symbol-search').fill('alpha');
+  await expect(page.locator('#symbol-grid .symbol-chip:visible')).toHaveCount(1);
+  await expectProgress(page, /0\s*\/\s*2/);
+  await page.getByRole('button', { name: '閉じる' }).click();
+  await expect(page.locator('#symbol-dialog')).toBeHidden();
+  await expect(board(page)).toBeFocused();
+  await expect(pending(page)).toContainText('\\al');
+  await typeKeys(page, ['p', 'h', 'a', 'Enter', 'b']);
+  await expectProgress(page, /2\s*\/\s*2/);
+  await expect(page.locator('#result-panel')).toBeVisible();
+});
+
+test('E06: 完了後にSymbolsを閉じても次の試行は始まらない', async ({ page }) => {
+  await openFixture(page, 'α', [['alpha', 'α']]);
+  await start(page);
+  await typeKeys(page, ['Backslash', 'a', 'l', 'p', 'h', 'a', 'Enter']);
+  await expectProgress(page, /1\s*\/\s*1/);
+  await expect(page.locator('#result-panel')).toBeVisible();
+  await page.getByRole('button', { name: 'Symbols' }).click();
+  await expect(page.locator('#symbol-dialog')).toBeVisible();
+  await page.getByRole('button', { name: '閉じる' }).click();
+  await expect(page.locator('#symbol-dialog')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'もう一度練習' })).toBeVisible();
+  await expectProgress(page, /1\s*\/\s*1/);
 });
 
 async function expectTooltipNearAnchor(page, tooltip, index) {

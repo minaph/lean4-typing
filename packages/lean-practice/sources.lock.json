@@ -13,8 +13,8 @@
       "id": "mathlib4-basic",
       "repository": "https://github.com/leanprover-community/mathlib4.git",
       "commit": "788cec44311d33059c33a64c5c1f032cd6768c64",
-      "path": "Mathlib/Data/List/Palindrome.lean",
-      "blob": "a4da835cac6ba8a358c28f5f1e7f76896bd910d1",
+      "path": "Mathlib/Algebra/GroupWithZero/Subgroup.lean",
+      "blob": "0d305b875c840d0acb743de3b888d4ce7049f776",
       "license": "Apache-2.0",
       "licensePath": "LICENSE",
       "toolchain": {
@@ -24,16 +24,404 @@
       },
       "files": [
         {
+          "path": "Mathlib/Algebra/GroupWithZero/Subgroup.lean",
+          "blob": "0d305b875c840d0acb743de3b888d4ce7049f776"
+        },
+        {
+          "path": "Mathlib/Analysis/MellinTransform.lean",
+          "blob": "b86f9145bf073e62e4274c3e39226a9c6e9fd46e"
+        },
+        {
+          "path": "Mathlib/Topology/Convenient/Category.lean",
+          "blob": "9b84f2e548ada906e77b4e5b318d18e1db8774c7"
+        },
+        {
+          "path": "Mathlib/Algebra/Order/Star/Int.lean",
+          "blob": "c0a5ed0c41a74244167e4c765c22218c437411ff"
+        },
+        {
+          "path": "Mathlib/Algebra/Order/BigOperators/Group/LocallyFinite.lean",
+          "blob": "eaa4f700971fd3730cb1762e77a7fffcd7b86fea"
+        },
+        {
+          "path": "Mathlib/Order/Hom/BoundedLattice.lean",
+          "blob": "78ba3fcda59c4304695daae688a9c1de259339c8"
+        },
+        {
+          "path": "Mathlib/Data/ENat/Pow.lean",
+          "blob": "2334f7fcfca19b1c9237595bec637977f13b0442"
+        },
+        {
+          "path": "Mathlib/Geometry/Euclidean/Inversion/Basic.lean",
+          "blob": "363be3ad31facc411175062c6b3c66fd0e5780a0"
+        },
+        {
+          "path": "Mathlib/Analysis/SpecialFunctions/Sigmoid.lean",
+          "blob": "a6681308bd4172675edec4e3d596800dc8329a7a"
+        },
+        {
+          "path": "Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean",
+          "blob": "4ed189272f63fe1a86b0d43b94b0cbda5c678c62"
+        },
+        {
+          "path": "Mathlib/Combinatorics/Quiver/SingleObj.lean",
+          "blob": "9b94281480cd784047865566f728ef6d06ca6914"
+        },
+        {
+          "path": "Mathlib/Analysis/Complex/Basic.lean",
+          "blob": "aa05b0fe5eae0bf4c318b1b84899e72db4259fb0"
+        },
+        {
+          "path": "Mathlib/Probability/Kernel/Basic.lean",
+          "blob": "9593a5ac5776366377398e23ecf7ce8a9a39bf95"
+        },
+        {
+          "path": "Mathlib/MeasureTheory/Measure/MeasuredSets.lean",
+          "blob": "c444f58eb17b4b6cd7a00759272228565836aebd"
+        },
+        {
+          "path": "Mathlib/Algebra/Order/Floor/Ring.lean",
+          "blob": "e4c49cce455fd77acce71ee5d508a614bcd04e71"
+        },
+        {
+          "path": "Mathlib/CategoryTheory/IsConnected.lean",
+          "blob": "299ed78e5fcffd78236fb2e65962bf20a068d3bf"
+        },
+        {
+          "path": "Mathlib/RingTheory/Bialgebra/GroupLike.lean",
+          "blob": "d6292b052c06516d275dff2a079f74c8c5434216"
+        },
+        {
+          "path": "Mathlib/LinearAlgebra/Determinant.lean",
+          "blob": "001cb2cc4346d7dd0ce967c50c7791a37c475843"
+        },
+        {
+          "path": "Mathlib/Combinatorics/SimpleGraph/Girth.lean",
+          "blob": "82a136036ccbde6c4edd617fcf451b4158f9b699"
+        },
+        {
+          "path": "Mathlib/Probability/ProbabilityMassFunction/Basic.lean",
+          "blob": "0d89d28acf6010acff86091a824a73e98ca95cf5"
+        },
+        {
           "path": "Mathlib/Data/List/Palindrome.lean",
           "blob": "a4da835cac6ba8a358c28f5f1e7f76896bd910d1"
         },
         {
-          "path": "Mathlib/Algebra/Group/Int/Even.lean",
-          "blob": "a296b490c10f49664fd8da80bb2a14a89089d40a"
+          "path": "Mathlib/MeasureTheory/Measure/Typeclasses/Probability.lean",
+          "blob": "aac6d4b8228135ee34c23887e3407a479ece5b76"
+        },
+        {
+          "path": "Mathlib/MeasureTheory/Integral/FinMeasAdditive.lean",
+          "blob": "b0afd8cd89104b8112f3d7d2a1c33d4f7ced3139"
+        },
+        {
+          "path": "Mathlib/Geometry/Euclidean/SignedDist.lean",
+          "blob": "f27067d295ea2abd3dd4fcd331853b9f1f56d14b"
+        },
+        {
+          "path": "Mathlib/MeasureTheory/Function/SimpleFunc.lean",
+          "blob": "c899d2b48d6938086333e2bc2903adb68aff4b3e"
+        },
+        {
+          "path": "Mathlib/RingTheory/Coprime/Basic.lean",
+          "blob": "92523c37bf636176ec4b6f1b075f748f3c7e01d8"
+        },
+        {
+          "path": "Mathlib/Data/DFinsupp/Order.lean",
+          "blob": "cf673ca7a63525cfb0fd6c5513837c78c139129c"
+        },
+        {
+          "path": "Mathlib/Combinatorics/Matroid/Sum.lean",
+          "blob": "ef92fe9fdb6082d278fc620bacb672c6fa1d25d8"
+        },
+        {
+          "path": "Mathlib/LinearAlgebra/LinearPMap.lean",
+          "blob": "fe54cd0ee3de5e1ad0e4dfdcd34ae97e348aa28a"
+        },
+        {
+          "path": "Mathlib/Order/Interval/Set/ProjIcc.lean",
+          "blob": "a226d66e51df1b12a7cca382de27e6e70f33a130"
+        },
+        {
+          "path": "Mathlib/LinearAlgebra/Matrix/Cartan/Classification.lean",
+          "blob": "c83521688cd5e4a0bab2127986849259546dbbe4"
+        },
+        {
+          "path": "Mathlib/CategoryTheory/Limits/Shapes/Pullback/PullbackCone.lean",
+          "blob": "830836d4df7ab1cc01c6348f333cfd60f0b3d2ba"
+        },
+        {
+          "path": "Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.lean",
+          "blob": "79d1bf5631dd66c831466d59e34cf12e2ded6aff"
+        },
+        {
+          "path": "Mathlib/Topology/MetricSpace/DilationEquiv.lean",
+          "blob": "25f972604bcfe428d9524c4e7c0acf9a0c4799b0"
+        },
+        {
+          "path": "Mathlib/NumberTheory/Primorial.lean",
+          "blob": "d092cac18499d4e2e611f2f1c6d5862db37caecf"
+        },
+        {
+          "path": "Mathlib/LinearAlgebra/RootSystem/Defs.lean",
+          "blob": "b76f0fdc1861b45e335f888198786005453b7b7b"
+        },
+        {
+          "path": "Mathlib/CategoryTheory/Bicategory/Adjunction/Mate.lean",
+          "blob": "9303997b62f47219b2782b267d746b571f359bae"
+        },
+        {
+          "path": "Mathlib/Order/Interval/Finset/Fin.lean",
+          "blob": "486e6df0c5e150b7d175b9d487fda2e9eaade178"
+        },
+        {
+          "path": "Mathlib/Combinatorics/SimpleGraph/Partition.lean",
+          "blob": "a8a1c5d63d980b64f4150ddb92037971091c0cb5"
+        },
+        {
+          "path": "Mathlib/RingTheory/WittVector/Basic.lean",
+          "blob": "a7ddb198a53e2a517d00ffb0677232b32598c662"
+        },
+        {
+          "path": "Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean",
+          "blob": "b0947eb546b93e8ed520c2d255bcb445913a17ad"
+        },
+        {
+          "path": "Mathlib/Topology/Instances/Int.lean",
+          "blob": "29a435675cfd032abad235c9a6625d5ad056ccb6"
+        },
+        {
+          "path": "Mathlib/Algebra/Polynomial/Expand.lean",
+          "blob": "1e5e2a48ad353facd9230da6867759667fc04ad0"
+        },
+        {
+          "path": "Mathlib/Geometry/Manifold/Category/MfldCat/OfModel.lean",
+          "blob": "874940e3b0ca93de3e840f2418331c7161d61018"
+        },
+        {
+          "path": "Mathlib/Topology/Algebra/Valued/WithVal.lean",
+          "blob": "e72072e07f9815c4091b9a185ffe33a8a8224636"
+        },
+        {
+          "path": "Mathlib/Order/SymmDiff.lean",
+          "blob": "65d7c749520c1cbfc93afb64c8f50b7a55f1d4f3"
+        },
+        {
+          "path": "Mathlib/Order/Interval/Set/UnorderedInterval.lean",
+          "blob": "d48436f6e34dbd3263ce828168986fe994f7fee1"
+        },
+        {
+          "path": "Mathlib/Data/Set/Function.lean",
+          "blob": "69c885809f852dbfd2b323d207170e0ff2f8979b"
+        },
+        {
+          "path": "Mathlib/Geometry/Convex/Cone/Dual.lean",
+          "blob": "9ae90ca94a79b27d2ff1f91bc8b9e3bb1cbcb09b"
+        },
+        {
+          "path": "Mathlib/NumberTheory/NumberField/FiniteAdeleRing.lean",
+          "blob": "a1216265c1ebf7d9dceb6153c9e1a043bb7fffc4"
+        },
+        {
+          "path": "Mathlib/Order/Interval/Set/Fin.lean",
+          "blob": "a0bba39b6a03e4a768377210daf82d2700c12295"
+        },
+        {
+          "path": "Mathlib/Analysis/InnerProductSpace/Harmonic/Basic.lean",
+          "blob": "d43454d8124cfda7d49263373f7d4b6948c4f2e1"
+        },
+        {
+          "path": "Mathlib/Topology/MetricSpace/Infsep.lean",
+          "blob": "2d7fb8f7dcd5117cb1a3ef8a0a42d360a26c5076"
+        },
+        {
+          "path": "Mathlib/NumberTheory/Padics/PadicVal/Basic.lean",
+          "blob": "9d4fe9fcf957e37cc17bc02be2033bd9149c7a99"
+        },
+        {
+          "path": "Mathlib/LinearAlgebra/Matrix/Invertible.lean",
+          "blob": "588f98167676702eb8c05eee5af829a627111a5a"
+        },
+        {
+          "path": "Mathlib/Probability/CondVar.lean",
+          "blob": "ac20e3b392fb2d6723231936ee9e8541592e4b6e"
+        },
+        {
+          "path": "Mathlib/Geometry/Manifold/IsManifold/ExtChartAt.lean",
+          "blob": "b592ffce65a34994a921129c62827d6853658cc8"
+        },
+        {
+          "path": "Mathlib/Probability/Independence/Conditional.lean",
+          "blob": "c3cb0acd6f8880403139e02cbe1dd0f9ae2a9933"
+        },
+        {
+          "path": "Mathlib/Algebra/Order/Hom/MonoidWithZero.lean",
+          "blob": "7c4fa9f13a303f0e47840c4f0e66e0f6c4ee2a82"
+        },
+        {
+          "path": "Mathlib/MeasureTheory/Measure/NullMeasurable.lean",
+          "blob": "cc008dbecd89e74b70f9ca59e0aed0679383f9d7"
+        },
+        {
+          "path": "Mathlib/Probability/Process/LimitProcess.lean",
+          "blob": "c04d03b1813893017cfed122dbb2ea14f79ac920"
+        },
+        {
+          "path": "Mathlib/CategoryTheory/Filtered/FinallySmall.lean",
+          "blob": "a5e014a4b1a0cf6f64eb5b9d21a1aed0019c1a53"
+        },
+        {
+          "path": "Mathlib/Probability/Distributions/SetBernoulli.lean",
+          "blob": "1326a98c6fe69d5c90eb3941800a46b1d110cfff"
+        },
+        {
+          "path": "Mathlib/LinearAlgebra/Complex/Module.lean",
+          "blob": "9f584317260adbebed4ff9a0257ba0777cc46998"
+        },
+        {
+          "path": "Mathlib/Order/DirSupClosed.lean",
+          "blob": "ea6c41ec1c4dd509f89c617da4e9e851bfb75517"
+        },
+        {
+          "path": "Mathlib/Geometry/Convex/Cone/Face/Lattice.lean",
+          "blob": "d7053d3e621459f6f976f9c0f9ed51731a3fe856"
+        },
+        {
+          "path": "Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Isometric.lean",
+          "blob": "0efcbb467d4ca8b6ee765240ddd326b7e12f81ef"
+        },
+        {
+          "path": "Mathlib/NumberTheory/Padics/ValuativeRel.lean",
+          "blob": "d7ae5b519873d80dbbf18b190794295dcf0e2f90"
+        },
+        {
+          "path": "Mathlib/NumberTheory/LSeries/AbstractFuncEq.lean",
+          "blob": "7ca0abd0706ddb7a6f339a19465042d60fa5951a"
+        },
+        {
+          "path": "Mathlib/LinearAlgebra/Complex/FiniteDimensional.lean",
+          "blob": "f0a176b4620a0000ef6ecd1b83ac167d939d239f"
+        },
+        {
+          "path": "Mathlib/Algebra/Category/CommHopfAlgCat.lean",
+          "blob": "e5e26f404b244b08763e7bbaafa000367e85b03a"
+        },
+        {
+          "path": "Mathlib/NumberTheory/ArithmeticFunction/Moebius.lean",
+          "blob": "3c762e638bbeb280bf60a42ad0ba9e59d59edcef"
+        },
+        {
+          "path": "Mathlib/Combinatorics/Quiver/Schreier.lean",
+          "blob": "cf90c1598786fbcbd264b10826c64f9eafee0e23"
+        },
+        {
+          "path": "Mathlib/Analysis/Normed/Module/Seminorm/Basic.lean",
+          "blob": "be5e3303563f06f1942e4ce82b427e0eece302cc"
+        },
+        {
+          "path": "Mathlib/Data/Stream/Init.lean",
+          "blob": "6285c48125b7265058533dd1ddaf681226e7fd8a"
+        },
+        {
+          "path": "Mathlib/Analysis/SpecialFunctions/Log/ENNRealLog.lean",
+          "blob": "473ef75c28668751e34699e3e288e35314b99fae"
+        },
+        {
+          "path": "Mathlib/Combinatorics/SimpleGraph/Maps.lean",
+          "blob": "300758c12dc6a7cb8b8d5de94f97d07010704ca1"
+        },
+        {
+          "path": "Mathlib/CategoryTheory/Triangulated/Pretriangulated.lean",
+          "blob": "816d8361f007489a11ce565de0768d95b95c340c"
+        },
+        {
+          "path": "Mathlib/LinearAlgebra/Matrix/Defs.lean",
+          "blob": "71c8ac312531757a07b4ca75881c6fe8fc8cf856"
+        },
+        {
+          "path": "Mathlib/NumberTheory/FactorisationProperties.lean",
+          "blob": "e3c2cf260268e21857504b2e3a184f357feb1f84"
+        },
+        {
+          "path": "Mathlib/CategoryTheory/Limits/Shapes/BinaryProducts/BinaryFan.lean",
+          "blob": "9dbf765637acb1c7bfabea7fb0e392a9af808cf2"
+        },
+        {
+          "path": "Mathlib/CategoryTheory/MorphismProperty/LiftingProperty.lean",
+          "blob": "ccd9a52c4b2452cd94c23fcdec9cb999dee10791"
+        },
+        {
+          "path": "Mathlib/Topology/ContinuousMap/Ordered.lean",
+          "blob": "29584366ba14267ff92af393a826da2d555ceb95"
+        },
+        {
+          "path": "Mathlib/NumberTheory/DirichletCharacter/Basic.lean",
+          "blob": "76cd32da7dca1f288c1cd1cc165f0b28895780e3"
+        },
+        {
+          "path": "Mathlib/Geometry/Euclidean/Angle/Oriented/Rotation.lean",
+          "blob": "e21f6804b56c66e541029db12c3a7418bfb2bd81"
+        },
+        {
+          "path": "Mathlib/RingTheory/PowerSeries/Substitution.lean",
+          "blob": "207d2f94bb1f32bf6ef596050f65b73c6bceb61b"
+        },
+        {
+          "path": "Mathlib/Data/Rat/Defs.lean",
+          "blob": "d88b738e555769f9e77f957997cd6f5329881d2a"
+        },
+        {
+          "path": "Mathlib/RingTheory/HahnSeries/Multiplication.lean",
+          "blob": "e8d1ca48ded3a30200835e4d1da5d3b27d0ddf8e"
+        },
+        {
+          "path": "Mathlib/Geometry/Convex/Cone/Basic.lean",
+          "blob": "3a1629d70596ce652b4b75dac17566982e844079"
+        },
+        {
+          "path": "Mathlib/RingTheory/PolynomialLaw/Basic.lean",
+          "blob": "9b3b8a4cc14c2d75be508a21fb394b4a1560c7ea"
+        },
+        {
+          "path": "Mathlib/RingTheory/IsAdjoinRoot.lean",
+          "blob": "2af5f03021093a49555becd1b45765e9a69f46ec"
+        },
+        {
+          "path": "Mathlib/Topology/NhdsSet.lean",
+          "blob": "45cdd7f04f817738d5c9849ecd011760b94191b8"
+        },
+        {
+          "path": "Mathlib/MeasureTheory/VectorMeasure/Order.lean",
+          "blob": "a721c3596eb17c6c60e51344920b63bf65fae475"
+        },
+        {
+          "path": "Mathlib/Analysis/BoxIntegral/Partition/Tagged.lean",
+          "blob": "ddc28f2538adc66527128e9fa2de510047efb11a"
+        },
+        {
+          "path": "Mathlib/Algebra/Order/AbsoluteValue/Basic.lean",
+          "blob": "cf6d0d8b46ee21f395f21cfcb3fd2f2e0ebd7ce4"
+        },
+        {
+          "path": "Mathlib/CategoryTheory/Monoidal/Functor.lean",
+          "blob": "858ed70555fb536f9762d553e297192281fa8dc2"
         },
         {
           "path": "Mathlib/Data/Fin/Fin2.lean",
           "blob": "a8352f15a2c842f3658318f8ac42147f189c957c"
+        },
+        {
+          "path": "Mathlib/Probability/ProbabilityMassFunction/Constructions.lean",
+          "blob": "42be2ebcb3b3145be171fa83da1b7f1e3a749e0a"
+        },
+        {
+          "path": "Mathlib/Combinatorics/SimpleGraph/Connectivity/Connected.lean",
+          "blob": "adf24b3aeeebe69ad37ac61dbacc82725a7a55c3"
+        },
+        {
+          "path": "Mathlib/Data/List/Basic.lean",
+          "blob": "df08c47c4aa56efe86502ff57d4aff7f97cf12d8"
         }
       ]
     }

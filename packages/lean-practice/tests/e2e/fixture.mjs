@@ -5,6 +5,7 @@ const digest = value => createHash('sha256').update(value).digest('hex');
 
 /** Replace the built app's embedded pack digest and serve a deterministic lesson pack. */
 export async function openFixture(page, text, aliases = [], additionalLessons = []) {
+  await page.addInitScript(() => { Math.random = () => 0; });
   const makeLesson = (id, title, value) => {
     const lessonText = String(value);
     return {

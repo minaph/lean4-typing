@@ -1,5 +1,6 @@
 const hintStates = new WeakMap();
 const announcedSymbols = new WeakMap();
+const announcedErrors = new WeakMap();
 
 function positionHint(state) {
   const { board, hint, view } = state;
@@ -15,7 +16,7 @@ function positionHint(state) {
     anchor = range.getBoundingClientRect();
   }
   const bounds = board.getBoundingClientRect();
-  const left = anchor.left - bounds.left + board.scrollLeft + anchor.width;
+  const left = anchor.left - bounds.left + board.scrollLeft + (pending?.firstChild?.length ? anchor.width : 0);
   const width = hint.offsetWidth || 120;
   hint.style.left = `${Math.max(board.scrollLeft + 8, Math.min(left, board.scrollLeft + board.clientWidth - width - 8))}px`;
   let top = anchor.bottom - bounds.top + board.scrollTop + 6;
@@ -38,6 +39,14 @@ export function renderHint(root, view) {
   const hasIncorrect = !!run && run.i > correctIndex;
   const pending = hasIncorrect ? '' : (run?.pending ?? '');
   board.classList.toggle('has-symbol-hint', symbolWork && !hasIncorrect);
+  const announcement = root.querySelector('#hint-announcement');
+  if (hasIncorrect && announcement && announcedErrors.get(root) !== run.generation) {
+    announcement.textContent = '誤打です。BS で入力境界に戻れます。';
+    announcedErrors.set(root, run.generation);
+  } else if (symbolWork && announcement && announcedSymbols.get(root) !== unit) {
+    announcement.textContent = `${unit} ${names.join(' ')}`;
+    announcedSymbols.set(root, unit);
+  }
   if (run?.phase === 'done' || hasIncorrect || (!symbolWork && run?.phase !== 'paused')) {
     hint.hidden = true;
     return;
@@ -74,12 +83,6 @@ export function renderHint(root, view) {
     }
   }
   hint.append(message);
-  const announcement = root.querySelector('#hint-announcement');
-  if (symbolWork && announcement && announcedSymbols.get(root) !== unit) {
-    announcement.textContent = `${unit} ${names.join(' ')}`;
-    announcedSymbols.set(root, unit);
-  }
-
   let state = hintStates.get(root);
   if (!state) {
     state = { board: null, hint, view };

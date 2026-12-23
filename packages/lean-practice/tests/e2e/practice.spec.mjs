@@ -19,6 +19,10 @@ async function expectProgress(page, typed, total) {
   await expect.poll(() => progressText(page)).toBe(`${typed} / ${total}`);
 }
 
+async function typedCount(page) {
+  return page.locator('#code-content .code-unit.is-typed').count();
+}
+
 async function enterUnit(page, unit, aliases) {
   if (unit === ' ') return page.keyboard.press('Space');
   if (unit === '\n') return page.keyboard.press('Enter');
@@ -44,7 +48,6 @@ async function finishCurrentLesson(page, lesson, aliases) {
 
 test('E09: 100題の DOM 読込と代表的な宣言、fixture Tab 循環を確認する', async ({ page }) => {
   test.setTimeout(120_000);
-  await page.addInitScript(() => { Math.random = () => 0; });
   let pack;
   page.on('response', async response => {
     if (/\/packs\/.*\.json(?:\?.*)?$/.test(new URL(response.url()).pathname)) {
@@ -62,25 +65,27 @@ test('E09: 100題の DOM 読込と代表的な宣言、fixture Tab 循環を確�
   await expect(board(page).locator('.code-unit')).toHaveCount(renderedCount);
   expect(renderedCount).toBeLessThanOrEqual(600);
 
-  const fixtureLessons = [
-    { id: 'fixture-example', title: 'Fixture example', text: 'example (x : Nat) : x = x := by rfl' },
-    { id: 'fixture-theorem', title: 'Fixture theorem', text: 'theorem e2e : True := by trivial' },
+  const first = { text: 'example (x : Nat) : x = x := by rfl' };
+  const second = { text: 'theorem e2e : True := by trivial' };
+  const others = [
     { id: 'fixture-inductive', title: 'Fixture inductive', text: 'inductive E2EType | first | second' },
+    { id: 'fixture-local', title: 'Fixture local', text: '∀ x' },
   ];
-  await openFixture(page, '∀ x', [['all', '∀']], fixtureLessons);
-  await start(page);
-  const fixtures = [
-    { text: '∀ x' },
-    ...fixtureLessons,
-  ];
-  for (let index = 0; index < fixtures.length; index++) {
-    await finishCurrentLesson(page, fixtures[index], [['all', '∀']]);
-    await page.keyboard.press('Tab');
-    const next = fixtures[(index + 1) % fixtures.length];
-    await expect(board(page)).toBeFocused();
-    await expect.poll(() => page.locator('#code-content').textContent()).toBe(next.text);
-    await expectProgress(page, 0, Array.from(next.text).length);
-  }
+  const aliases = [['all', '∀']];
+  await openFixture(page, first.text, aliases, [
+    { id: 'fixture-theorem', title: 'Fixture theorem', text: second.text },
+    ...others,
+  ]);
+  await expect(board(page)).toBeFocused();
+  await finishCurrentLesson(page, first, aliases);
+  await page.keyboard.press('Tab');
+  await expect(board(page)).toBeFocused();
+  await expect.poll(() => page.locator('#code-content').textContent()).toBe(second.text);
+  await finishCurrentLesson(page, second, aliases);
+  await page.keyboard.press('Tab');
+  await expect(board(page)).toBeFocused();
+  await expect.poll(() => page.locator('#code-content').textContent()).toBe(first.text);
+  await expectProgress(page, 0, Array.from(first.text).length);
 });
 
 test('E10: オフライン中も再挑戦と次題のクリックで同一オリジン通信を増やさない', async ({ page, context }) => {
@@ -89,8 +94,7 @@ test('E10: オフライン中も再挑戦と次題のクリックで同一オリ
   const sockets = [];
   page.on('request', request => origins.add(new URL(request.url()).origin));
   page.on('websocket', socket => sockets.push(socket.url()));
-  await openFixture(page, '∀ x', [['all', '∀']], [{ id: 'fixture-beta', title: 'Fixture beta', text: 'α' }]);
-  await start(page);
+  await openFixture(page, '∀ x', [['all', '∀'], ['alpha', 'α']], [{ id: 'fixture-beta', title: 'Fixture beta', text: 'α' }]);
   const fixture = { text: '∀ x' };
   const aliases = [['all', '∀']];
   await finishCurrentLesson(page, fixture, aliases);
@@ -128,7 +132,7 @@ test('E11: IME警告は通常入力で消え、IME・貼付・drop・修飾キ�
   await page.keyboard.press('Backslash');
   await expect(page.getByRole('alert')).toBeHidden();
   await expect(page.locator('#practice-board .pending-inline')).toContainText('\\');
-  await page.keyboard.press('Tab');
+  await board(page).evaluate(element => element.blur());
   await expect(page.getByRole('button', { name: '再開' })).toBeVisible();
   await expectProgress(page, 0, 3);
 
@@ -141,6 +145,73 @@ test('E11: IME警告は通常入力で消え、IME・貼付・drop・修飾キ�
   await board(jisPage).evaluate(el => el.dispatchEvent(new KeyboardEvent('keydown', { key: '¥', code: 'Digit2', bubbles: true, cancelable: true })));
   await expect(jisPending).toContainText('\\');
   await jisPage.close();
+});
+
+test('E05: Symbols は live の途中を復帰し、明示停止中は勝手に再開しない', async ({ page }) => {
+  await openFixture(page, 'abcα', [['alpha', 'α']]);
+  await expect(board(page)).toBeFocused();
+  await page.keyboard.press('a');
+  await expectProgress(page, 1, 4);
+  await page.getByRole('button', { name: 'Symbols' }).click();
+  await expect(page.locator('#symbol-dialog')).toBeVisible();
+  await page.locator('#dialog-close').click();
+  await expect(page.locator('#symbol-dialog')).toBeHidden();
+  await expect(board(page)).toBeFocused();
+  await page.keyboard.press('b');
+  await expectProgress(page, 2, 4);
+
+  const pausedPage = await page.context().newPage();
+  await openFixture(pausedPage, 'abcα', [['alpha', 'α']]);
+  await expect(board(pausedPage)).toBeFocused();
+  await pausedPage.keyboard.press('Escape');
+  await expect(pausedPage.getByRole('button', { name: '再開' })).toBeVisible();
+  await pausedPage.getByRole('button', { name: 'Symbols' }).click();
+  await expect(pausedPage.locator('#symbol-dialog')).toBeVisible();
+  await pausedPage.locator('#dialog-close').click();
+  await expect(pausedPage.getByRole('button', { name: '再開' })).toBeVisible();
+  expect(await typedCount(pausedPage)).toBe(0);
+  await pausedPage.close();
+});
+
+test('E05: math-061 の ⨆ tooltip は全9別名を390pxのコード面内に保つ', async ({ page }) => {
+  await page.addInitScript(() => { Math.random = () => 0.605; });
+  let pack;
+  page.on('response', async response => {
+    if (/\/packs\/.*\.json(?:\?.*)?$/.test(new URL(response.url()).pathname)) {
+      try { pack = await response.json(); } catch { /* asserted below */ }
+    }
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect.poll(() => pack?.lessons?.length).toBe(100);
+  const lesson = pack.lessons.find(item => item.id === 'math-061');
+  expect(lesson).toBeTruthy();
+  await expect(board(page)).toBeFocused();
+  await expect.poll(() => page.locator('#code-content').textContent()).toBe(lesson.text);
+  const segments = [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(lesson.text)];
+  const index = segments.findIndex(segment => segment.segment === '⨆');
+  expect(index).toBeGreaterThanOrEqual(0);
+
+  const aliases = pack.aliases.filter(([, symbol]) => symbol === '⨆').map(([name]) => `\\${name}`);
+  expect(aliases).toHaveLength(9);
+  await page.locator(`[data-unit-index="${index}"]`).hover();
+  const tooltip = page.locator('#practice-board .code-tooltip');
+  await expect(tooltip).toBeVisible();
+  await expect(tooltip.locator('strong')).toHaveText('⨆');
+  const names = tooltip.locator('code');
+  await expect(names).toHaveCount(9);
+  expect((await names.allTextContents()).sort()).toEqual([...aliases].sort());
+
+  const surfaceBox = await board(page).boundingBox();
+  const tooltipBox = await tooltip.boundingBox();
+  expect(surfaceBox).not.toBeNull();
+  expect(tooltipBox).not.toBeNull();
+  expect(tooltipBox.x).toBeGreaterThanOrEqual(surfaceBox.x);
+  expect(tooltipBox.y).toBeGreaterThanOrEqual(surfaceBox.y);
+  expect(tooltipBox.x + tooltipBox.width).toBeLessThanOrEqual(surfaceBox.x + surfaceBox.width);
+  expect(tooltipBox.y + tooltipBox.height).toBeLessThanOrEqual(surfaceBox.y + surfaceBox.height);
+  expect(await board(page).evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
 });
 
 test('E12: 最大300単位で現在位置とキャレットを保ち、Chromium keydownから次フレームを測る', async ({ page }, testInfo) => {

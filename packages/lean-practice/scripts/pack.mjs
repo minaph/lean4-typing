@@ -22,7 +22,7 @@ export async function generatePack({ base = new URL('../', import.meta.url) } = 
     for (const pinned of files) {
       const key = `${source.id}:${pinned.path}`;
       if (sourceFiles.has(key)) throw new Error(`Duplicate source path: ${key}`);
-      const bytes = await readFile(file(`vendor/${source.id}/${pinned.path.split('/').at(-1)}`));
+      const bytes = await readFile(file(`vendor/${source.id}/${source.files ? pinned.path : pinned.path.split('/').at(-1)}`));
       if (gitBlob(bytes) !== pinned.blob) throw new Error(`${source.id}: Git blob mismatch for ${pinned.path}`);
       sourceFiles.set(key, { source, text: decoder.decode(bytes), blob: pinned.blob });
     }

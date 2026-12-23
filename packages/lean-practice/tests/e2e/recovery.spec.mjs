@@ -50,7 +50,17 @@ test('E06: blur と非表示の重複停止後も未確定列を保って再開�
   await expect(pending(page)).toContainText('\\a');
   expect(await typedCount(page)).toBe(before);
   await page.clock.fastForward(60_000);
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, value: false });
+    document.dispatchEvent(new Event('visibilitychange'));
+    document.querySelector('#practice-board')?.focus();
+  });
+  await expect(page.getByRole('button', { name: '再開' })).toBeVisible();
+  await expect(pending(page)).toContainText('\\a');
+  expect(await typedCount(page)).toBe(before);
   await board(page).click();
+  await expect(page.getByRole('button', { name: '再開' })).toBeHidden();
+  await expect(board(page)).toBeFocused();
   await type(page, 'll');
   await expect(pending(page)).toContainText('\\all');
   await page.keyboard.press('Enter');
@@ -63,11 +73,14 @@ test('E06: blur と非表示の重複停止後も未確定列を保って再開�
   await page.keyboard.press('Space');
   await type(page, 'n');
   await expect(page.locator('#result-panel')).toBeVisible();
-  const elapsed = await page.locator('.result-stats').innerText();
-  expect(elapsed).not.toContain('1:00');
+  const durationText = await page.locator('.result-stats').innerText();
+  const duration = durationText.match(/(\d+):(\d{2})/);
+  expect(duration, durationText).not.toBeNull();
+  expect(Number(duration[1]) * 60 + Number(duration[2])).toBeLessThan(60);
 });
 
 test('E07: completed lesson Tab transitions isolate the old board generation', async ({ page }) => {
+  await page.addInitScript(() => { Math.random = () => 0; });
   const aliases = [['alpha', 'α'], ['beta', 'β']];
   await openFixture(page, 'a', aliases, [{ id: 'fixture-beta', title: 'Fixture beta', text: 'β' }]);
   await start(page);

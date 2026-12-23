@@ -13,7 +13,7 @@ async function inputName(page, value) {
   for (const key of value) await page.keyboard.press(key);
 }
 
-for (const width of [719, 734, 1280, 390]) {
+for (const width of [390, 639, 640, 719, 734, 1280]) {
   test(`SpeedTyper layout: ${width}px keeps inline input and symbol hint with the caret`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await openFixture(page, '∀→', [['all', '∀'], ['to', '→']]);
@@ -47,6 +47,73 @@ for (const width of [719, 734, 1280, 390]) {
     await expectNoHorizontalOverflow(page, width);
   });
 }
+
+test('原版のbreakpoint寸法とフォント読込後の幅を守る', async ({ page }) => {
+  for (const width of [639, 640]) {
+    await page.setViewportSize({ width, height: 844 });
+    await openFixture(page, '∀→', [['all', '∀'], ['to', '→']]);
+    await page.evaluate(() => document.fonts.ready);
+    const metrics = await page.evaluate(() => {
+      const card = document.querySelector('.code-card');
+      const code = document.querySelector('#code-content');
+      const filename = document.querySelector('#file-name');
+      const computed = getComputedStyle(code);
+      return {
+        height: card.getBoundingClientRect().height,
+        fontSize: parseFloat(computed.fontSize),
+        fontFamily: computed.fontFamily,
+        fontLoaded: document.fonts.check(`${computed.fontSize} "Fira Code"`),
+        filenameVisible: getComputedStyle(filename).display !== 'none',
+      };
+    });
+    expect(metrics.height).toBe(width < 640 ? 250 : 420);
+    expect(metrics.fontSize).toBe(width < 640 ? 12 : 24);
+    expect(metrics.fontFamily).toMatch(/Fira Code/);
+    expect(metrics.fontLoaded).toBe(true);
+    expect(metrics.filenameVisible).toBe(width >= 640);
+    await expectNoHorizontalOverflow(page, width);
+  }
+});
+
+test('200%拡大・600単位で折り返しと内部スクロールを保つ', async ({ page }) => {
+  await page.setViewportSize({ width: 780, height: 844 });
+  const text = `${'x'.repeat(59)}\n`.repeat(9) + 'x'.repeat(60);
+  expect(Array.from(text)).toHaveLength(600);
+  await openFixture(page, text, [['all', '∀']]);
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    document.documentElement.style.zoom = '2';
+  });
+  const dimensions = await board(page).evaluate(node => ({
+    clientWidth: node.clientWidth,
+    scrollWidth: node.scrollWidth,
+    clientHeight: node.clientHeight,
+    scrollHeight: node.scrollHeight,
+  }));
+  expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth + 1);
+  expect(dimensions.scrollHeight).toBeGreaterThan(dimensions.clientHeight);
+  await board(page).evaluate(node => { node.scrollTop = node.scrollHeight; });
+  const scroll = await board(page).evaluate(node => ({ top: node.scrollTop, max: node.scrollHeight - node.clientHeight }));
+  expect(scroll.top).toBeGreaterThan(0);
+  expect(scroll.top).toBeGreaterThanOrEqual(scroll.max - 2);
+  await expectNoHorizontalOverflow(page, 780);
+});
+
+test('未訂正の末尾誤打で面のcaretを表示する', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 844 });
+  await openFixture(page, 'x y', [['all', '∀']]);
+  await page.keyboard.press('x');
+  await page.keyboard.press('Space');
+  await page.keyboard.press('z');
+  await expect(page.locator('#code-content .code-unit.is-error')).toHaveCount(1);
+  await expect(board(page)).toHaveClass(/at-end/);
+  const caret = await page.locator('#code-content').evaluate(node => {
+    const style = getComputedStyle(node, '::after');
+    return { content: style.content, borderLeftWidth: style.borderLeftWidth };
+  });
+  expect(caret.content).toBe('""');
+  expect(caret.borderLeftWidth).toBe('3px');
+});
 
 test('SpeedTyper layout: keeps the original palette and code font without old decorations', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 844 });

@@ -28,12 +28,11 @@
       <span id="hint-announcement" class="visually-hidden" aria-live="polite" aria-atomic="true"></span>
 
       <footer class="play-footer" aria-label="練習操作">
-        <button id="pause-button" class="action-button" type="button" hidden>一時停止</button>
+        <button id="symbol-list-toggle" class="symbols-button" type="button">Symbols</button>
         <button id="resume-button" class="action-button" type="button" hidden>再開</button>
         <button id="retry-button" class="action-button" type="button" hidden>もう一度練習</button>
-        <button id="next-button" class="action-button" type="button" hidden>次の問題</button>
+        <button id="next-button" class="action-button" type="button" hidden>次へ (Tab)</button>
         <button id="reload-button" class="action-button" type="button" hidden>もう一度読み込む</button>
-        <button id="symbol-list-toggle" class="symbols-button" type="button">Symbols</button>
       </footer>
 
       <section id="result-panel" class="result-panel" hidden aria-live="polite"></section>
@@ -48,12 +47,6 @@
         <button id="dialog-close" class="action-button" type="button">閉じる</button>
       </dialog>
 
-      <dialog id="change-dialog" class="reference-dialog" aria-labelledby="change-dialog-title">
-        <h2 id="change-dialog-title">練習を切り替えますか？</h2>
-        <p>現在の進捗と練習結果は破棄されます。</p>
-        <button id="change-cancel" class="action-button" type="button">続ける</button>
-        <button id="change-confirm" class="action-button" type="button">切り替える</button>
-      </dialog>
     </main>
   </body>
 </html>

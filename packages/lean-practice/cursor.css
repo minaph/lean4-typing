@@ -50,6 +50,14 @@
 #practice-board .code-unit.is-error {
   color: #fff;
   background: #ef4444;
+  text-decoration: underline;
+  text-decoration-color: #7f1d1d;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+#practice-board .code-unit.is-error-space-run {
+  color: inherit;
+  background: transparent;
 }
 #practice-board .code-unit.is-error.is-newline::before {
   content: "↵";
@@ -80,9 +88,12 @@
   position: absolute;
   z-index: 5;
   display: flex;
+  flex-wrap: wrap;
   gap: 0.35rem;
   align-items: baseline;
-  max-width: min(28rem, calc(100% - 1rem));
+  box-sizing: border-box;
+  max-width: min(28rem, calc(100% - 12px));
+  overflow-wrap: anywhere;
   padding: 2px 5px;
   border: 0;
   border-radius: 0;
@@ -93,6 +104,7 @@
   pointer-events: none;
   white-space: normal;
 }
+.code-tooltip code { overflow-wrap: anywhere; }
 .code-tooltip[hidden] { display: none; }
 #practice-hint {
   position: absolute;

@@ -15,15 +15,20 @@ export function reduce(run, event, now, units, dict) {
   if (event.type !== 'KEY' || run.phase === 'paused' || run.phase === 'done') return run;
   const key = event.key;
   if (key === 'BS') {
-    if (run.i > run.correctIndex) return { ...run, i: run.i - 1 };
-    if (run.pending) return { ...run, pending: Array.from(run.pending).slice(0, -1).join('') };
-    const i = Math.max(0, run.i - 1);
+    if (run.i === run.correctIndex && run.pending) return { ...run, pending: Array.from(run.pending).slice(0, -1).join('') };
+    let width = 1;
+    if (units[run.i - 1] === ' ' && units[run.i - 2] === ' ') {
+      while (units[run.i - width] === ' ') width++;
+    }
+    const i = Math.max(0, run.i - width);
     return { ...run, i, correctIndex: Math.min(run.correctIndex, i) };
   }
   if (key === 'Esc') return run.pending ? { ...run, pending: '' } : { ...run, phase: 'paused', activeMs: run.activeMs + Math.max(0, now - (run.since ?? now)), since: null };
   const started = run.phase === 'ready' ? { ...run, phase: 'live', since: now } : run;
   if (started.i >= units.length) return started;
   const unit = units[started.i];
+  let lfWidth = 1;
+  if (unit === '\n') while (units[started.i + lfWidth] === ' ') lfWidth++;
   const advance = (correct, step = 1) => {
     const i = started.i + step;
     const correctIndex = correct ? i : started.correctIndex;
@@ -35,8 +40,8 @@ export function reduce(run, event, now, units, dict) {
     }
     return next;
   };
-  if (started.i > started.correctIndex) return advance(false);
-  if (unit === '\n') return advance(key === '\n' || key === 'Enter');
+  if (started.i > started.correctIndex) return advance(false, lfWidth);
+  if (unit === '\n') return advance(key === '\n' || key === 'Enter', lfWidth);
   if (/^[\x20-\x7e]$/.test(unit)) return advance(key === unit);
   if ((key === '\n' || key === 'Enter') && dict.isExact(unit, started.pending)) return advance(true);
   if (key === ' ' && dict.isExact(unit, started.pending) && units[started.i + 1] === ' ') return advance(true, 2);

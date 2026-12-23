@@ -92,3 +92,56 @@ test('abbreviation typo advances red cursor while preserving pending prefix for 
   press('\n', 7);
   assert.deepEqual([run.i, run.correctIndex, run.pending, run.phase], [1, 1, '', 'done']);
 });
+
+test('ports all six upstream cursor and backspace examples', () => {
+  const replay = (text, keys) => {
+    const units = split(text);
+    let run = newRun(9, 'fixture', 'hash');
+    keys.forEach((key, index) => { run = reduce(run, { type: 'KEY', key, generation: 9 }, index + 1, units, dict); });
+    return { run, units };
+  };
+  const backspace = state => reduce(state.run, { type: 'KEY', key: 'BS', generation: 9 }, 99, state.units, dict);
+  const symbol = ['\\', 'N', '\n'];
+  const symbolAndLf = [...symbol, '\n'];
+
+  let state = replay('a  b', ['a', ' ', 'x']);
+  assert.deepEqual([state.run.i, state.run.correctIndex], [3, 2]);
+  let run = backspace(state);
+  assert.deepEqual([run.i, run.correctIndex], [0, 0]);
+
+  state = replay('ℕ\n  x', [...symbol, 'z']);
+  assert.deepEqual([state.run.i, state.run.correctIndex], [4, 1]);
+  run = backspace(state);
+  assert.deepEqual([run.i, run.correctIndex], [1, 1]);
+
+  state = replay('ℕ\n  x', symbolAndLf);
+  assert.deepEqual([state.run.i, state.run.correctIndex], [4, 4]);
+  run = backspace(state);
+  assert.deepEqual([run.i, run.correctIndex], [1, 1]);
+
+  state = replay('ℕ\n x', symbolAndLf);
+  assert.deepEqual([state.run.i, state.run.correctIndex], [3, 3]);
+  run = backspace(state);
+  assert.deepEqual([run.i, run.correctIndex], [2, 2]);
+
+  state = replay('abc', ['a', 'x', 'c']);
+  assert.deepEqual([state.run.i, state.run.correctIndex], [3, 1]);
+  run = backspace(state);
+  assert.deepEqual([run.i, run.correctIndex], [2, 1]);
+
+  state = replay('ℕ\\n  x', [...symbol, '\\', 'n', ' ', ' ']);
+  assert.deepEqual([state.run.i, state.run.correctIndex], [5, 5]);
+  run = backspace(state);
+  assert.deepEqual([run.i, run.correctIndex], [2, 2]);
+});
+
+test('wrong LF still skips its indentation and BS may cross the correct boundary', () => {
+  const units = split('a\n  b');
+  let run = newRun(10, 'lf', 'hash');
+  const press = key => { run = reduce(run, { type: 'KEY', key, generation: 10 }, 1, units, dict); };
+  press('a');
+  press('x');
+  assert.deepEqual([run.i, run.correctIndex], [4, 1]);
+  press('BS');
+  assert.deepEqual([run.i, run.correctIndex], [1, 1]);
+});

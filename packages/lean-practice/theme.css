@@ -26,7 +26,7 @@ html, body {
   background: #0e0e11;
 }
 
-button, select, input { font: inherit; }
+button, input { font: inherit; }
 button { color: #0e0e11; }
 
 .practice-app {
@@ -142,22 +142,9 @@ button { color: #0e0e11; }
 
 .action-button:hover { background: #9ca3af; }
 .action-button:disabled { cursor: default; opacity: .55; }
-#pause-button, #resume-button { width: 76px; }
-.action-button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible {
+.action-button:focus-visible, input:focus-visible {
   outline: 2px solid #a78bfa;
   outline-offset: 2px;
-}
-
-.play-footer select {
-  min-width: 0;
-  max-width: 220px;
-  flex: 1 1 160px;
-  padding: 3px 9px;
-  border: 0;
-  border-radius: 999px;
-  background: #d1d5db;
-  color: #0e0e11;
-  font-size: 12px;
 }
 
 .symbols-button {
@@ -228,7 +215,6 @@ button { color: #0e0e11; }
   .code-scrollport pre { font-size: 12px; line-height: 16px; letter-spacing: -.025em; }
   .file-name { display: none; }
   .play-footer { min-height: 40px; flex-wrap: wrap; padding: 5px 0; }
-  .play-footer select { max-width: none; flex-basis: 120px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

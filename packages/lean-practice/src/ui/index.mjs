@@ -12,10 +12,11 @@ function duration(ms = 0) {
 export function mountUI({ root, actions }) {
   const updateBoard = createBoard(root);
   const symbolDialog = byId(root, 'symbol-dialog');
+  const symbolButton = byId(root, 'symbol-list-toggle');
   let view = {};
-  let changeDialogOpen = false;
   let selectedSymbol = '';
-  let resumeAfterLookup = false;
+  let symbolIntent = null;
+  let symbolReturn = null;
   const listeners = [];
   const on = (node, type, handler, options) => {
     if (!node) return;
@@ -23,46 +24,46 @@ export function mountUI({ root, actions }) {
     listeners.push(() => node.removeEventListener(type, handler, options));
   };
   const act = (name, ...args) => actions?.[name]?.(...args);
+  const captureSymbolIntent = () => ({
+    generation: view.generation,
+    active: view.run?.phase === 'ready' || view.run?.phase === 'live',
+    done: view.run?.phase === 'done',
+  });
 
-  on(byId(root, 'pause-button'), 'click', () => act('pause'));
-  on(byId(root, 'resume-button'), 'click', () => act('resume'));
+  on(byId(root, 'resume-button'), 'click', () => act('resume', { generation: view.generation, source: 'button' }));
   on(byId(root, 'retry-button'), 'click', () => act('retry'));
   on(byId(root, 'next-button'), 'click', () => act('next'));
   on(byId(root, 'reload-button'), 'click', () => act('reloadPack'));
+
   on(root, 'click', event => {
     const surface = event.target.closest?.('[data-practice-surface]');
-    if (!surface || event.target.closest('button, select, summary, a')) return;
-    if (view.run?.phase === 'paused') act('resume');
+    if (!surface || event.target.closest('button, input, select, textarea, a')) return;
+    if (view.run?.phase === 'paused') act('resume', { generation: view.generation, source: 'surface' });
     else surface.focus();
   });
-  on(root, 'focusout', event => {
-    if (event.target.matches?.('[data-practice-surface]') && event.relatedTarget?.id === 'symbol-list-toggle') resumeAfterLookup = true;
-  });
+  on(symbolButton, 'pointerdown', () => { symbolIntent = captureSymbolIntent(); });
   on(root, 'keydown', event => {
+    if (event.target.matches?.('[data-practice-surface]') && event.key === 'Tab' && !event.shiftKey && view.run?.phase !== 'done') {
+      symbolIntent = captureSymbolIntent();
+    }
     if (event.repeat && event.target.closest?.('button')) {
       event.preventDefault();
       event.stopImmediatePropagation();
     }
   }, true);
-
-  on(byId(root, 'change-cancel'), 'click', () => {
-    changeDialogOpen = false;
-    byId(root, 'change-dialog')?.close();
-    act('cancel');
-  });
-  on(byId(root, 'change-confirm'), 'click', () => {
-    changeDialogOpen = false;
-    byId(root, 'change-dialog')?.close();
-    act('confirm');
-  });
-  on(byId(root, 'change-dialog'), 'close', event => {
-    if (changeDialogOpen && !event.currentTarget.open) {
-      changeDialogOpen = false;
-      act('cancel');
-    }
+  on(root, 'focusin', event => {
+    if (symbolIntent && event.target !== symbolButton && !symbolDialog?.contains(event.target)) symbolIntent = null;
   });
 
-  on(byId(root, 'symbol-list-toggle'), 'click', () => {
+  on(symbolButton, 'click', () => {
+    const intent = symbolIntent;
+    symbolIntent = null;
+    const sameGeneration = intent?.generation === view.generation;
+    symbolReturn = {
+      generation: view.generation,
+      wasActive: Boolean(sameGeneration && intent.active),
+      wasDone: Boolean(sameGeneration && intent.done),
+    };
     const search = byId(root, 'symbol-search');
     if (search) search.value = '';
     selectedSymbol = '';
@@ -70,7 +71,9 @@ export function mountUI({ root, actions }) {
     if (detail) detail.textContent = '記号を選択してください。';
     if (symbolDialog && !symbolDialog.open) symbolDialog.showModal();
     buildLookup();
-    act('pause');
+    if (view.run?.phase === 'ready' || view.run?.phase === 'live') {
+      act('pause', { generation: view.generation, source: 'symbols' });
+    }
   });
   on(byId(root, 'symbol-search'), 'input', event => {
     const query = event.target.value.toLocaleLowerCase();
@@ -79,10 +82,16 @@ export function mountUI({ root, actions }) {
   on(byId(root, 'dialog-close'), 'click', () => symbolDialog?.close());
   on(symbolDialog, 'click', event => { if (event.target === symbolDialog) symbolDialog.close(); });
   on(symbolDialog, 'close', () => {
-    if (resumeAfterLookup) {
-      resumeAfterLookup = false;
-      act('resume');
+    const returned = symbolReturn;
+    symbolReturn = null;
+    if (!returned || returned.generation !== view.generation || root.ownerDocument.hidden) return;
+    if (returned.wasDone) {
       byId(root, 'practice-board')?.focus();
+    } else if (returned.wasActive && view.canResumeSymbols !== false) {
+      act('resume', { generation: returned.generation, source: 'symbols' });
+      byId(root, 'practice-board')?.focus();
+    } else {
+      symbolButton?.focus();
     }
   });
 
@@ -108,45 +117,33 @@ export function mountUI({ root, actions }) {
         selectedSymbol = symbol;
         for (const chip of grid.querySelectorAll('.symbol-chip')) chip.classList.toggle('is-selected', chip === button);
         byId(root, 'lookup-detail').textContent = `${symbol}　${namesFor(symbol).join('　')}`;
-        act('lookup', symbol);
       });
       grid.append(button);
     }
   }
 
   function renderControls() {
-    const phase = view.run?.phase || 'ready';
-    hidden(root, 'pause-button', phase === 'live' || (view.started && phase === 'ready'));
+    const phase = view.run?.phase;
     hidden(root, 'resume-button', phase === 'paused');
-    hidden(root, 'retry-button', Boolean(view.started) && (phase === 'done' || (view.run?.ok || 0) + (view.run?.bad || 0) > 0));
-    hidden(root, 'next-button', phase === 'done' && view.hasNext !== false);
+    hidden(root, 'retry-button', phase === 'done');
+    hidden(root, 'next-button', phase === 'done' && Boolean(view.pack?.lessons?.length));
     hidden(root, 'reload-button', view.status === 'error');
-    const symbolToggle = byId(root, 'symbol-list-toggle');
-    if (symbolToggle) symbolToggle.disabled = view.status === 'loading' || view.status === 'error' || !view.pack;
+    if (symbolButton) symbolButton.disabled = view.status !== 'ready' || !view.pack;
     const next = byId(root, 'next-button');
     if (next) next.textContent = '次へ';
 
-    const retry = byId(root, 'retry-button');
-    retry?.classList.toggle('secondary-action', phase === 'live' || phase === 'paused');
-    const change = byId(root, 'change-dialog');
-    if (change && view.confirmChange && !change.open && !changeDialogOpen) {
-      change.showModal();
-      changeDialogOpen = true;
-    } else if (change && !view.confirmChange && change.open) {
-      change.close();
-      changeDialogOpen = false;
-    }
     const error = byId(root, 'error-panel');
     if (error) {
       error.hidden = !view.error;
       error.textContent = view.error || '';
     }
     const result = byId(root, 'result-panel');
+    if (!result) return;
     result.hidden = phase !== 'done';
     if (phase === 'done') {
       const total = view.units?.length ?? Array.from(view.lesson?.text || '').length;
       const ratio = view.run.ok + view.run.bad ? Math.round(view.run.ok / (view.run.ok + view.run.bad) * 100) : null;
-      result.innerHTML = `<div class="result-heading">練習完了</div><div class="result-stats"><div><b>${total}</b><small>文字</small></div><div><b>${view.run.ok}</b><small>受理打鍵</small></div><div><b>${duration(view.run.activeMs)}</b><small>練習時間</small></div><div><b>${view.run.bad}</b><small>誤打</small></div><div><b>${ratio == null ? '—' : `${ratio}%`}</b><small>受理率</small></div></div>`;
+      result.innerHTML = `<div class="result-heading">練習完了</div><div class="result-stats"><div><b>${total}</b><small>文字</small></div><div><b>${view.run.ok}</b><small>受理打鍵</small></div><div><b>${duration(view.run.activeMs)}</b><small>練習時間</small></div><div><b>${view.run.bad}</b><small>誤打</small></div><div><b>${ratio == null ? '—' : `${ratio}%`}</b><small>受理率</small></div></div><p>Tab で次へ</p>`;
     }
   }
 
