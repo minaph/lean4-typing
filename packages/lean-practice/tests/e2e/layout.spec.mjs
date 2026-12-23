@@ -4,7 +4,7 @@ import { openFixture } from './fixture.mjs';
 const board = page => page.locator('#practice-board');
 
 async function start(page) {
-  await page.getByRole('button', { name: '練習を始める' }).click();
+  await board(page).click();
   await expect(board(page)).toBeFocused();
 }
 
@@ -57,14 +57,16 @@ test('SpeedTyper layout: keeps the original palette and code font without old de
       rootBackground: getComputedStyle(document.documentElement).backgroundColor,
       panel: getComputedStyle(document.querySelector('.code-card')).backgroundColor,
       codeFont: getComputedStyle(code).fontFamily,
-      old: ['.masthead', '.intro', '.toolbar', '.hint-shell', '.practice-footer', '.below-fold', '.page-footer']
+      old: ['.masthead', '.intro', '.toolbar', '.hint-shell', '.practice-footer', '.below-fold', '.page-footer', '#start-button', '#lesson-select', '#progress-text', '.practice-details', '#source-links']
         .filter(selector => document.querySelector(selector)),
+      symbolBackground: getComputedStyle(document.querySelector('#symbol-list-toggle')).backgroundColor,
     };
   });
   expect(layout.rootBackground).toBe('rgb(14, 14, 17)');
   expect(layout.panel).toBe('rgb(24, 24, 27)');
   expect(layout.codeFont).toMatch(/^\s*["']?Fira Code\b/i);
   expect(layout.old).toEqual([]);
+  expect(layout.symbolBackground).toBe('rgba(0, 0, 0, 0)');
 });
 
 async function expectNear(anchor, item, maxDistance) {
