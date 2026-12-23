@@ -40,11 +40,23 @@ export function createApp({ root = document.querySelector('#app') } = {}) {
     if (lesson && !units.length) lessonUnits = split(lesson.text);
     const currentUnit = run ? lessonUnits[run.i] ?? '' : '';
     const hint = { names: dict.names(currentUnit), candidates: dict.candidates(currentUnit, run?.pending ?? ''), isExact: dict.isExact(currentUnit, run?.pending ?? '') };
-    return { status, pack, run, lesson, units, dict, currentUnit, currentIndex: run?.i ?? 0, hint, error, started, hasNext: selectedIndex + 1 < (pack?.lessons?.length ?? 0) };
+    return { status, pack, run, lesson, units, dict, currentUnit, currentIndex: run?.i ?? 0, hint, error, started, hasNext: (pack?.lessons?.length ?? 0) > 1 };
   }
   function render() {
     if (destroyed) return;
     ui.render(view());
+  }
+  function randomInitialIndex() {
+    const count = pack?.lessons?.length ?? 0;
+    return count ? Math.floor(Math.random() * count) : 0;
+  }
+  function randomNextIndex() {
+    const lessons = pack?.lessons ?? [];
+    if (lessons.length < 2) return selectedIndex;
+    const previousPath = lessons[selectedIndex]?.origin?.path;
+    let choices = lessons.map((_, index) => index).filter(index => index !== selectedIndex && lessons[index]?.origin?.path !== previousPath);
+    if (!choices.length) choices = lessons.map((_, index) => index).filter(index => index !== selectedIndex);
+    return choices[Math.floor(Math.random() * choices.length)];
   }
   function attachBoard() {
     boardAbort = new AbortController();
@@ -109,14 +121,14 @@ export function createApp({ root = document.querySelector('#app') } = {}) {
         if (run?.phase !== 'done' && run && (run.phase === 'live' || run.ok + run.bad > 0)) { pendingIndex = selectedIndex; ui.render({ ...view(), confirmChange: true, retrying: true }); }
         else begin(selectedIndex);
         return;
-      case 'NEXT': if (run?.phase === 'done' && pack?.lessons?.length) begin((selectedIndex + 1) % pack.lessons.length, true); return;
+      case 'NEXT': if (run?.phase === 'done' && pack?.lessons?.length) begin(randomNextIndex(), true); return;
       default: return;
     }
   }
   let pendingIndex = null;
   const loader = createLoader(PACK_HASH, value => {
     pack = value; dict = createDict(value.aliases); status = 'ready'; error = '';
-    begin(0, false);
+    begin(randomInitialIndex(), true);
   }, message => {
     status = 'error'; error = message; render();
   });

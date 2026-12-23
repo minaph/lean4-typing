@@ -11,11 +11,11 @@ function duration(ms = 0) {
 
 export function mountUI({ root, actions }) {
   const updateBoard = createBoard(root);
-  const select = byId(root, 'lesson-select');
   const symbolDialog = byId(root, 'symbol-dialog');
   let view = {};
   let changeDialogOpen = false;
   let selectedSymbol = '';
+  let resumeAfterLookup = false;
   const listeners = [];
   const on = (node, type, handler, options) => {
     if (!node) return;
@@ -24,18 +24,19 @@ export function mountUI({ root, actions }) {
   };
   const act = (name, ...args) => actions?.[name]?.(...args);
 
-  on(byId(root, 'start-button'), 'click', () => act('start'));
   on(byId(root, 'pause-button'), 'click', () => act('pause'));
   on(byId(root, 'resume-button'), 'click', () => act('resume'));
   on(byId(root, 'retry-button'), 'click', () => act('retry'));
   on(byId(root, 'next-button'), 'click', () => act('next'));
   on(byId(root, 'reload-button'), 'click', () => act('reloadPack'));
-  on(select, 'change', () => act('choose', select.value));
   on(root, 'click', event => {
     const surface = event.target.closest?.('[data-practice-surface]');
     if (!surface || event.target.closest('button, select, summary, a')) return;
     if (view.run?.phase === 'paused') act('resume');
-    else if (!view.started && view.status === 'ready') act('start');
+    else surface.focus();
+  });
+  on(root, 'focusout', event => {
+    if (event.target.matches?.('[data-practice-surface]') && event.relatedTarget?.id === 'symbol-list-toggle') resumeAfterLookup = true;
   });
   on(root, 'keydown', event => {
     if (event.repeat && event.target.closest?.('button')) {
@@ -77,6 +78,13 @@ export function mountUI({ root, actions }) {
   });
   on(byId(root, 'dialog-close'), 'click', () => symbolDialog?.close());
   on(symbolDialog, 'click', event => { if (event.target === symbolDialog) symbolDialog.close(); });
+  on(symbolDialog, 'close', () => {
+    if (resumeAfterLookup) {
+      resumeAfterLookup = false;
+      act('resume');
+      byId(root, 'practice-board')?.focus();
+    }
+  });
 
   function namesFor(symbol) {
     const names = view.dict?.names?.(symbol);
@@ -108,17 +116,15 @@ export function mountUI({ root, actions }) {
 
   function renderControls() {
     const phase = view.run?.phase || 'ready';
-    hidden(root, 'start-button', view.status === 'ready' && !view.started);
     hidden(root, 'pause-button', phase === 'live' || (view.started && phase === 'ready'));
     hidden(root, 'resume-button', phase === 'paused');
     hidden(root, 'retry-button', Boolean(view.started) && (phase === 'done' || (view.run?.ok || 0) + (view.run?.bad || 0) > 0));
-    hidden(root, 'next-button', phase === 'done');
+    hidden(root, 'next-button', phase === 'done' && view.hasNext !== false);
     hidden(root, 'reload-button', view.status === 'error');
-    if (select) select.hidden = view.status === 'loading' || view.status === 'error' || !view.pack;
     const symbolToggle = byId(root, 'symbol-list-toggle');
     if (symbolToggle) symbolToggle.disabled = view.status === 'loading' || view.status === 'error' || !view.pack;
     const next = byId(root, 'next-button');
-    if (next) next.textContent = view.hasNext === false ? '最初へ (Tab)' : '次へ (Tab)';
+    if (next) next.textContent = '次へ';
 
     const retry = byId(root, 'retry-button');
     retry?.classList.toggle('secondary-action', phase === 'live' || phase === 'paused');
@@ -147,42 +153,11 @@ export function mountUI({ root, actions }) {
   function render(nextView = {}) {
     view = nextView;
     const lesson = view.lesson || (view.pack?.lessons || []).find(item => item.id === view.run?.lessonId);
-    if (select && view.pack?.lessons && select.options.length !== view.pack.lessons.length) {
-      select.replaceChildren(...view.pack.lessons.map(item => {
-        const option = root.ownerDocument.createElement('option');
-        option.value = item.id;
-        option.textContent = item.title;
-        return option;
-      }));
-    }
-    if (select && view.run?.lessonId && !view.confirmChange) select.value = view.run.lessonId;
-
     const fileName = byId(root, 'file-name');
     if (fileName) fileName.textContent = lesson?.origin?.path || '';
     updateBoard(view);
     renderHint(root, view);
-
-    const done = Math.min(view.run?.correctIndex ?? 0, view.units?.length || 0);
-    byId(root, 'progress-text').textContent = `${done} / ${view.units?.length || 0}`;
     root.dataset.phase = view.run?.phase || 'ready';
-
-    const source = byId(root, 'source-links');
-    source.replaceChildren();
-    const origin = lesson?.origin;
-    if (origin) {
-      const detail = root.ownerDocument.createElement('span');
-      detail.textContent = `${origin.path || ''}${origin.first ? ` · 行 ${origin.first}–${origin.last}` : ''}`;
-      source.append(detail);
-      if (origin.path && (origin.commit || origin.blob)) {
-        const link = root.ownerDocument.createElement('a');
-        const sha = origin.commit || origin.blob;
-        link.href = `https://github.com/leanprover-community/mathlib4/blob/${sha}/${origin.path}${origin.first ? `#L${origin.first}-L${origin.last || origin.first}` : ''}`;
-        link.textContent = 'mathlib4 で開く';
-        link.target = '_blank';
-        link.rel = 'noreferrer';
-        source.append(link);
-      }
-    }
     renderControls();
   }
 

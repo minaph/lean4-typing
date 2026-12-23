@@ -28,31 +28,12 @@
       <span id="hint-announcement" class="visually-hidden" aria-live="polite" aria-atomic="true"></span>
 
       <footer class="play-footer" aria-label="練習操作">
-        <button id="start-button" class="action-button" type="button">練習を始める</button>
         <button id="pause-button" class="action-button" type="button" hidden>一時停止</button>
         <button id="resume-button" class="action-button" type="button" hidden>再開</button>
         <button id="retry-button" class="action-button" type="button" hidden>もう一度練習</button>
         <button id="next-button" class="action-button" type="button" hidden>次の問題</button>
         <button id="reload-button" class="action-button" type="button" hidden>もう一度読み込む</button>
-        <label class="visually-hidden" for="lesson-select">コードを選ぶ</label>
-        <select id="lesson-select" aria-label="コードを選ぶ"></select>
-        <button id="symbol-list-toggle" class="action-button" type="button">記号一覧</button>
-        <span id="progress-text" class="progress-text">0 / 0</span>
-        <details class="practice-details">
-          <summary>詳細</summary>
-          <div class="details-content">
-            <div id="source-links" class="source-links"></div>
-            <div class="license-links">
-              <a href="./licenses/NOTICE.md">NOTICE</a>
-              <a href="./licenses/MIT.txt">MIT</a>
-              <a href="./licenses/lean4-unicode-input/LICENSE">Lean 4 LICENSE</a>
-              <a href="./licenses/mathlib4-basic/LICENSE">mathlib4 LICENSE</a>
-              <a href="./licenses/FiraCode.txt">Fira Code LICENSE</a>
-            </div>
-            <p>このタブを閉じると練習記録は消えます。</p>
-            <a href="./index.html">画面を再読み込み</a>
-          </div>
-        </details>
+        <button id="symbol-list-toggle" class="symbols-button" type="button">Symbols</button>
       </footer>
 
       <section id="result-panel" class="result-panel" hidden aria-live="polite"></section>

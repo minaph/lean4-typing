@@ -160,26 +160,18 @@ button { color: #0e0e11; }
   font-size: 12px;
 }
 
-.progress-text {
+.symbols-button {
   flex: none;
+  padding: 3px 5px;
+  border: 0;
+  background: transparent;
   color: #b8b8b8;
   font-size: 12px;
-  font-variant-numeric: tabular-nums;
+  cursor: pointer;
 }
 
-.practice-details {
-  margin: 0 8px;
-  color: #b8b8b8;
-  font-size: 11px;
-}
-
-.practice-details summary { width: fit-content; cursor: pointer; }
-.details-content { padding: 7px 0 12px; color: #b8b8b8; }
-.details-content p { margin: 5px 0; }
-.details-content a, .source-links a, .license-links a { color: #b8b8b8; }
-.license-links { display: flex; flex-wrap: wrap; gap: 10px; }
-.source-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.source-own { color: #b8b8b8; }
+.symbols-button:hover { color: #eeeeee; }
+.symbols-button:disabled { opacity: .5; cursor: default; }
 
 .result-panel, .error-panel {
   margin: 10px 8px;
@@ -237,7 +229,6 @@ button { color: #0e0e11; }
   .file-name { display: none; }
   .play-footer { min-height: 40px; flex-wrap: wrap; padding: 5px 0; }
   .play-footer select { max-width: none; flex-basis: 120px; }
-  .progress-text { margin-left: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
