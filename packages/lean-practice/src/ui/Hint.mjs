@@ -46,7 +46,7 @@ export function renderHint(root, view) {
     announcement.textContent = `${unit} ${names.join(' ')}`;
     announcedSymbols.set(root, unit);
   }
-  if (run?.phase === 'done' || hasIncorrect || (!symbolWork && run?.phase !== 'paused')) {
+  if (run?.phase === 'done' || hasIncorrect || !symbolWork || run?.phase === 'paused') {
     hint.hidden = true;
     return;
   }
@@ -56,30 +56,26 @@ export function renderHint(root, view) {
   hint.replaceChildren();
   const message = root.ownerDocument.createElement('span');
   message.className = 'hint-message';
-  if (run?.phase === 'paused') {
-    message.textContent = pending ? `⏸ ${pending}` : '⏸';
-  } else {
-    const exact = !!view.hint?.isExact;
-    const candidate = exact ? pending : (view.hint?.candidates?.[0] ?? names[0] ?? '');
-    const longer = exact ? (view.hint?.candidates ?? []).find(name => name !== pending && name.startsWith(pending)) : null;
-    const primary = root.ownerDocument.createElement('span');
-    primary.className = 'hint-primary';
-    primary.textContent = unit;
-    message.append(primary, ' ');
-    const code = root.ownerDocument.createElement('code');
-    code.className = 'hint-input-name';
-    code.textContent = candidate;
-    message.append(code, ' ');
-    message.append('Enter');
-    if (longer) {
-      const alternative = root.ownerDocument.createElement('code');
-      alternative.className = 'hint-alternative';
-      alternative.textContent = longer;
-      message.append(' · ', alternative);
-    }
-    if (view.units?.[view.currentIndex + 1] === ' ') {
-      message.append(' / Space');
-    }
+  const exact = !!view.hint?.isExact;
+  const candidate = exact ? pending : (view.hint?.candidates?.[0] ?? names[0] ?? '');
+  const longer = exact ? (view.hint?.candidates ?? []).find(name => name !== pending && name.startsWith(pending)) : null;
+  const primary = root.ownerDocument.createElement('span');
+  primary.className = 'hint-primary';
+  primary.textContent = unit;
+  message.append(primary, ' ');
+  const code = root.ownerDocument.createElement('code');
+  code.className = 'hint-input-name';
+  code.textContent = candidate;
+  message.append(code, ' ');
+  message.append('Enter');
+  if (longer) {
+    const alternative = root.ownerDocument.createElement('code');
+    alternative.className = 'hint-alternative';
+    alternative.textContent = longer;
+    message.append(' · ', alternative);
+  }
+  if (view.units?.[view.currentIndex + 1] === ' ') {
+    message.append(' / Space');
   }
   hint.append(message);
   let state = hintStates.get(root);

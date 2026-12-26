@@ -1,3 +1,4 @@
+import { resumeOnKey } from './Pause.mjs';
 import { createBoard } from './Board.mjs';
 import { renderHint } from './Hint.mjs';
 
@@ -30,7 +31,9 @@ export function mountUI({ root, actions }) {
     done: view.run?.phase === 'done',
   });
 
-  on(byId(root, 'resume-button'), 'click', () => act('resume', { generation: view.generation, source: 'button' }));
+  const resume = () => act('resume', { generation: view.generation, source: 'button' });
+  on(byId(root, 'resume-button'), 'click', resume);
+  on(root.ownerDocument, 'keydown', event => resumeOnKey(event, root, resume), true);
   on(byId(root, 'retry-button'), 'click', () => act('retry'));
   on(byId(root, 'next-button'), 'click', () => act('next'));
   on(byId(root, 'reload-button'), 'click', () => act('reloadPack'));

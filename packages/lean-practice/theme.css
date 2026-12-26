@@ -100,6 +100,23 @@ button { color: #0e0e11; }
   scrollbar-width: thin;
 }
 
+.practice-app[data-phase="paused"] pre { filter: blur(4px); opacity: .4; }
+.practice-app[data-phase="paused"] .code-tooltip { display: none; }
+
+.practice-pause-display {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  outline-offset: -4px;
+  border-radius: inherit;
+  font-size: 24px;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
 .code-scrollport pre {
   min-height: 100%;
   margin: 0;
@@ -209,6 +226,7 @@ button { color: #0e0e11; }
 [hidden] { display: none !important; }
 
 @media (max-width: 639px) {
+  .practice-pause-display { font-size: 12px; }
   .practice-app { width: 100%; padding-top: 12px; }
   .code-card { height: 250px; padding: 16px; }
   .code-card { letter-spacing: -.025em; }

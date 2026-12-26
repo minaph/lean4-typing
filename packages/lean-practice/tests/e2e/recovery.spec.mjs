@@ -46,7 +46,7 @@ test('E06: blur と非表示の重複停止後も未確定列を保って再開�
     Object.defineProperty(document, 'hidden', { configurable: true, value: true });
     document.dispatchEvent(new Event('visibilitychange'));
   });
-  await expect(hint(page)).toContainText('\\a');
+  await expect(hint(page)).toBeHidden();
   await expect(pending(page)).toContainText('\\a');
   expect(await typedCount(page)).toBe(before);
   await page.clock.fastForward(60_000);
@@ -58,7 +58,7 @@ test('E06: blur と非表示の重複停止後も未確定列を保って再開�
   await expect(page.getByRole('button', { name: '再開' })).toBeVisible();
   await expect(pending(page)).toContainText('\\a');
   expect(await typedCount(page)).toBe(before);
-  await board(page).click();
+  await page.locator('#resume-button').click();
   await expect(page.getByRole('button', { name: '再開' })).toBeHidden();
   await expect(board(page)).toBeFocused();
   await type(page, 'll');
