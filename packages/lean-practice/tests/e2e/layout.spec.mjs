@@ -107,12 +107,75 @@ test('未訂正の末尾誤打で面のcaretを表示する', async ({ page }) =
   await page.keyboard.press('z');
   await expect(page.locator('#code-content .code-unit.is-error')).toHaveCount(1);
   await expect(board(page)).toHaveClass(/at-end/);
-  const caret = await page.locator('#code-content').evaluate(node => {
+  const caret = await board(page).evaluate(node => {
     const style = getComputedStyle(node, '::after');
-    return { content: style.content, borderLeftWidth: style.borderLeftWidth };
+    return {
+      content: style.content,
+      borderLeftWidth: style.borderLeftWidth,
+      left: node.style.getPropertyValue('--end-caret-x'),
+      top: node.style.getPropertyValue('--end-caret-y'),
+    };
   });
   expect(caret.content).toBe('""');
   expect(caret.borderLeftWidth).toBe('3px');
+  expect(caret.left).not.toBe('');
+  expect(caret.top).not.toBe('');
+});
+
+test('折返し境界で打鍵・略記途中・Backspace後も各本文文字の行を固定する', async ({ page }) => {
+  await page.setViewportSize({ width: 640, height: 844 });
+  const prefix = 'lemma pointwise_smul_le_iff0 (ha : a != ';
+  const tail = '0) : a * S < T = S < a-1 * T := smul_set_subset_iff0 ha';
+  const text = `${prefix}∀${tail}`;
+  await openFixture(page, text, [['all', '∀']]);
+  await expect(board(page)).toBeFocused();
+  await page.evaluate(() => document.fonts.ready);
+
+  const rowPositions = () => page.locator('#code-content .code-unit').evaluateAll(nodes =>
+    nodes.map(node => Math.round(node.getBoundingClientRect().top * 10) / 10));
+  const baseline = await rowPositions();
+  expect(new Set(baseline).size).toBeGreaterThan(1);
+  const expectRowsUnchanged = async () => expect.poll(rowPositions).toEqual(baseline);
+
+  for (const key of prefix) {
+    await page.keyboard.press(key === ' ' ? 'Space' : key);
+    await expectRowsUnchanged();
+  }
+  await page.keyboard.press('Backslash');
+  await expectRowsUnchanged();
+  for (const key of ['a', 'l', 'l']) {
+    await page.keyboard.press(key);
+    await expectRowsUnchanged();
+  }
+  await page.keyboard.press('Backspace');
+  await expectRowsUnchanged();
+  await page.keyboard.press('l');
+  await expectRowsUnchanged();
+  await page.keyboard.press('Enter');
+  await expectRowsUnchanged();
+  for (const key of tail) {
+    await page.keyboard.press(key === ' ' ? 'Space' : key);
+    await expectRowsUnchanged();
+  }
+});
+
+test('旧先頭題のASCII相当で単語境界と空白の行を毎打鍵維持する', async ({ page }) => {
+  await page.setViewportSize({ width: 640, height: 844 });
+  const text = 'lemma pointwise_smul_le_iff0 (ha : a != 0) : a * S < T = S < a-1 * T := smul_set_subset_iff0 ha';
+  await openFixture(page, text, [['all', '∀']]);
+  await expect(board(page)).toBeFocused();
+  const units = Array.from(text);
+  await expect(page.locator('#code-content')).toHaveText(text);
+  await page.evaluate(() => document.fonts.ready);
+
+  const rowPositions = () => page.locator('#code-content .code-unit').evaluateAll(nodes =>
+    nodes.map(node => Math.round((node.getBoundingClientRect().top + node.closest('#practice-board').scrollTop) * 10) / 10));
+  const baseline = await rowPositions();
+  for (const unit of units) {
+    if (unit === ' ') await page.keyboard.press('Space');
+    else await page.keyboard.press(unit);
+    expect(await rowPositions()).toEqual(baseline);
+  }
 });
 
 test('SpeedTyper layout: keeps the original palette and code font without old decorations', async ({ page }) => {

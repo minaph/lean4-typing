@@ -12,28 +12,27 @@
 #practice-board .code-unit.is-typed {
   color: #a78bfa;
 }
-#practice-board .code-unit.is-current::before {
+#practice-board .code-unit::before {
   content: "";
-  display: inline-block;
+  position: absolute;
+  left: 0;
+  top: 0;
   height: 1.18em;
-  margin-right: -3px;
-  vertical-align: -0.2em;
   border-left: 3px solid #d6bcfa;
+  visibility: hidden;
+}
+#practice-board .code-unit.is-current::before {
+  visibility: visible;
   animation: lean-caret-blink 1s steps(2, start) infinite;
 }
-#practice-board.has-symbol-hint .code-unit.is-current::after {
-  content: "";
-  display: inline-block;
-  width: 0;
-  height: 30px;
-  vertical-align: -30px;
-}
 #practice-board.has-pending .code-unit.is-current::before {
-  display: none;
+  visibility: hidden;
 }
 #practice-board .pending-inline {
-  position: relative;
-  display: inline-block;
+  position: absolute;
+  z-index: 3;
+  display: block;
+  background: #18181b;
   white-space: nowrap;
   color: #d6bcfa;
   font: inherit;
@@ -61,23 +60,27 @@
 }
 #practice-board .code-unit.is-error.is-newline::before {
   content: "↵";
+  left: 0.1em;
+  visibility: visible;
   color: #fff;
   background: #ef4444;
 }
 #practice-board .code-unit.is-current.is-newline::before {
   content: "↵";
-  display: inline-block;
+  left: 0;
   height: 1.18em;
   border-left: 3px solid #d6bcfa;
+  visibility: visible;
   color: var(--dim, #666571);
   font-size: 0.75em;
   animation: lean-caret-blink 1s steps(2, start) infinite;
 }
-#practice-board.at-end #code-content::after {
+#practice-board.at-end::after {
   content: "";
-  display: inline-block;
+  position: absolute;
+  left: var(--end-caret-x);
+  top: var(--end-caret-y);
   height: 1.18em;
-  vertical-align: -0.2em;
   border-left: 3px solid #d6bcfa;
   animation: lean-caret-blink 1s steps(2, start) infinite;
 }
@@ -128,7 +131,7 @@
 @keyframes lean-caret-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   #practice-board .code-unit.is-current::before,
-  #practice-board.at-end #code-content::after,
+  #practice-board.at-end::after,
   #practice-board .pending-inline::after { animation: none; }
 }
 #practice-board #pending-display.pending-inline { display: inline-block; }

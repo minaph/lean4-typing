@@ -173,34 +173,23 @@ test('E05: Symbols は live の途中を復帰し、明示停止中は勝手に�
   await pausedPage.close();
 });
 
-test('E05: math-061 の ⨆ tooltip は全9別名を390pxのコード面内に保つ', async ({ page }) => {
-  await page.addInitScript(() => { Math.random = () => 0.605; });
-  let pack;
-  page.on('response', async response => {
-    if (/\/packs\/.*\.json(?:\?.*)?$/.test(new URL(response.url()).pathname)) {
-      try { pack = await response.json(); } catch { /* asserted below */ }
-    }
-  });
+test('E05: ⨆ の全9別名 tooltip は390pxのコード面内に収まる', async ({ page }) => {
+  const aliases = ['supr', 'Join', 'Lub', 'Sup', 'Sqcup', 'bigjoin', 'biglub', 'bigsqcup', 'bigsup']
+    .map(name => [name, '⨆']);
+  await openFixture(page, 'x ⨆ y', aliases);
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
-  await expect.poll(() => pack?.lessons?.length).toBe(100);
-  const lesson = pack.lessons.find(item => item.id === 'math-061');
-  expect(lesson).toBeTruthy();
   await expect(board(page)).toBeFocused();
-  await expect.poll(() => page.locator('#code-content').textContent()).toBe(lesson.text);
-  const segments = [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(lesson.text)];
+  const segments = [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment('x ⨆ y')];
   const index = segments.findIndex(segment => segment.segment === '⨆');
   expect(index).toBeGreaterThanOrEqual(0);
 
-  const aliases = pack.aliases.filter(([, symbol]) => symbol === '⨆').map(([name]) => `\\${name}`);
-  expect(aliases).toHaveLength(9);
   await page.locator(`[data-unit-index="${index}"]`).hover();
   const tooltip = page.locator('#practice-board .code-tooltip');
   await expect(tooltip).toBeVisible();
   await expect(tooltip.locator('strong')).toHaveText('⨆');
   const names = tooltip.locator('code');
-  await expect(names).toHaveCount(9);
-  expect((await names.allTextContents()).sort()).toEqual([...aliases].sort());
+  const expectedAliases = aliases.map(([name]) => `\\${name}`).sort();
+  expect((await names.allTextContents()).sort()).toEqual(expectedAliases);
 
   const surfaceBox = await board(page).boundingBox();
   const tooltipBox = await tooltip.boundingBox();

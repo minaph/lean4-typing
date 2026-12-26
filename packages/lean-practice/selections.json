@@ -2,903 +2,903 @@
   "lessons": [
     {
       "id": "math-001",
-      "title": "lemma pointwise_smul_le_iff₀",
+      "title": "lemma map_traj_succ_self",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Algebra/GroupWithZero/Subgroup.lean",
-      "first": 144,
-      "last": 144,
-      "sha256": "170766bc4ee6bc7d74741b3d3d8ae18b27c7b8c7a1986b3cad728afbb0de9be0"
+      "path": "Mathlib/Probability/Kernel/IonescuTulcea/Traj.lean",
+      "first": 547,
+      "last": 551,
+      "sha256": "0a1fffee12e4dd53d5f6522fb140e2ab3a72315f0665bd08a09f61ad3bbeaa90"
     },
     {
       "id": "math-002",
-      "title": "theorem mellin_comp_inv",
+      "title": "theorem length_ne_zero",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Analysis/MellinTransform.lean",
-      "first": 153,
-      "last": 155,
-      "sha256": "5d911b3a1a96afd33d702048f773d593f694ec193c5ea252ef5e48e414655be6"
+      "path": "Mathlib/Order/RelSeries.lean",
+      "first": 209,
+      "last": 215,
+      "sha256": "4c0edcb29f7aee9d03e5457a4139069a42c6cdf659e66f0b488f1343ee917077"
     },
     {
       "id": "math-003",
-      "title": "lemma coe_of",
+      "title": "inductive GenerateOpen",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Topology/Convenient/Category.lean",
-      "first": 109,
-      "last": 109,
-      "sha256": "29b6cf599e6aeda0e503241ff678175df860e39bbffda691cd57798ea7abec5b"
+      "path": "Mathlib/Topology/Order.lean",
+      "first": 62,
+      "last": 66,
+      "sha256": "de2120df772f14dcc652415617fb06418a140142703ccaa1a81cbb7b92d036ad"
     },
     {
       "id": "math-004",
-      "title": "lemma addSubmonoid_closure_range_mul_self",
+      "title": "theorem image_succ_Iic",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Algebra/Order/Star/Int.lean",
-      "first": 34,
-      "last": 36,
-      "sha256": "0ed6230c092069a2a968d1b03d8a9e77f574b244554de92230542f29ebbb04be"
+      "path": "Mathlib/Order/Interval/Set/Fin.lean",
+      "first": 756,
+      "last": 761,
+      "sha256": "2095607880c9a5b6ef85f55e83f0dfcc272254a8738a6c92bb51dbff5e79c7bd"
     },
     {
       "id": "math-005",
-      "title": "lemma prod_Ioi_mul_eq_prod_Ici",
+      "title": "theorem add_div_of_dvd_right",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Algebra/Order/BigOperators/Group/LocallyFinite.lean",
-      "first": 79,
-      "last": 81,
-      "sha256": "158cefbc64224a2e4b1ea5efb7ee8764ae10075d8b1deddf7e78756e2c63dba6"
+      "path": "Mathlib/Data/Nat/ModEq.lean",
+      "first": 552,
+      "last": 558,
+      "sha256": "dbee9e0cdea25007dd63318e981c4c7b481b0d0603313581ddf7433c9f5a491f"
     },
     {
       "id": "math-006",
-      "title": "lemma toFun_eq_coe",
+      "title": "lemma natAbs_valMinAbs_le",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Order/Hom/BoundedLattice.lean",
-      "first": 377,
-      "last": 377,
-      "sha256": "3f66d2c0eeed82678b98a48b3aa22b8f259cbe21faf81334d083547a2e49664e"
+      "path": "Mathlib/Data/ZMod/ValMinAbs.lean",
+      "first": 91,
+      "last": 97,
+      "sha256": "0da25415053312a8e611650c7df79271b2ae25f5088625131e13d001ee27c91c"
     },
     {
       "id": "math-007",
-      "title": "lemma top_epow",
+      "title": "lemma eq_induced",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Data/ENat/Pow.lean",
-      "first": 66,
-      "last": 69,
-      "sha256": "7639cd2d8c61f0906cda596053dad365b802abf7d98badb714647abf8ee0687d"
+      "path": "Mathlib/CategoryTheory/Sites/Coherent/SheafComparison.lean",
+      "first": 85,
+      "last": 91,
+      "sha256": "44a33d1eaf18a8b7a990cdfb9a946a14f13d2a0b1adfb597bd1a37ce4eb5db53"
     },
     {
       "id": "math-008",
-      "title": "theorem inversion_dist_center",
+      "title": "theorem nonneg_mul_lem",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Geometry/Euclidean/Inversion/Basic.lean",
-      "first": 79,
-      "last": 84,
-      "sha256": "364d557a1c9e0de346d386471ef3129dc450d635d7144594f83565ff6fb12093"
+      "path": "Mathlib/NumberTheory/Zsqrtd/Basic.lean",
+      "first": 670,
+      "last": 674,
+      "sha256": "129618c240baeba6337f7446093417fd5b1ef3aabc93f24caf2680b330bec7f7"
     },
     {
       "id": "math-009",
-      "title": "lemma sigmoid_lt_iff",
+      "title": "def comp",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Analysis/SpecialFunctions/Sigmoid.lean",
-      "first": 242,
-      "last": 242,
-      "sha256": "cca51c56f41b8c07c88aad7081c496224c9ae5a5b32485f8aeab99437869232c"
+      "path": "Mathlib/CategoryTheory/Quotient.lean",
+      "first": 138,
+      "last": 143,
+      "sha256": "ca35fddf16d67f08f2c8066309ad15e9ac25c6b0c69afc33fca38228231c1249"
     },
     {
       "id": "math-010",
-      "title": "theorem map_zero",
+      "title": "lemma monotone_orderEmbOfFinWithBot",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean",
-      "first": 138,
-      "last": 138,
-      "sha256": "5e717dd2f7724a371778a10a428cd9940982f35e6f6c895ebbc85f38c4a4cf72"
+      "path": "Mathlib/Probability/Independence/Process/HasIndepIncrements/IsGaussianProcess.lean",
+      "first": 76,
+      "last": 81,
+      "sha256": "dd93d6c91936637f2130064412965b60582d679a74430ba5d50235fe37630391"
     },
     {
       "id": "math-011",
-      "title": "lemma ext",
+      "title": "theorem colimit_exists_rep",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Combinatorics/Quiver/SingleObj.lean",
-      "first": 48,
-      "last": 48,
-      "sha256": "923285574a4cf7c88912ac9c8a1fe7c62f37f199c4fec032c7dc9ce1cf7402a5"
+      "path": "Mathlib/Geometry/RingedSpace/LocallyRingedSpace/HasColimits.lean",
+      "first": 46,
+      "last": 49,
+      "sha256": "e5ad5b820978576a1414d8e13c44b75a9e53715f08802c842d7b87ef46277a9a"
     },
     {
       "id": "math-012",
-      "title": "lemma conjLIE_toCLE",
+      "title": "theorem annIdealGenerator_eq_zero_iff",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Analysis/Complex/Basic.lean",
-      "first": 262,
-      "last": 262,
-      "sha256": "33e9f94582f54c32e9924ddac4ec6da9f340a80b4b2f26b7ce769affa4d40b83"
+      "path": "Mathlib/LinearAlgebra/AnnihilatingPolynomial.lean",
+      "first": 87,
+      "last": 90,
+      "sha256": "2c6235010aa5381cb96d5a2ccdb2a7b158201480218b011631acd6c6ab04e970"
     },
     {
       "id": "math-013",
-      "title": "lemma boolKernel_apply",
+      "title": "theorem adjoinRoot_eq_top",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Probability/Kernel/Basic.lean",
-      "first": 438,
-      "last": 438,
-      "sha256": "643c277206e13ca45573ad2df109b731e6818c1fdd493cace46f7b956418535b"
+      "path": "Mathlib/RingTheory/AdjoinRoot.lean",
+      "first": 255,
+      "last": 258,
+      "sha256": "e7ceef4eb834b65bc3b9391d72e17e1cbf3ed2366d4de405c9fa04d438ec30a3"
     },
     {
       "id": "math-014",
-      "title": "lemma MeasuredSets.edist_def",
+      "title": "inductive LE",
       "source": "mathlib4-basic",
-      "path": "Mathlib/MeasureTheory/Measure/MeasuredSets.lean",
-      "first": 54,
-      "last": 54,
-      "sha256": "a41d3101adb8fe0f975a20ce64d5b0c1a95c69d3cab6ce6dc3966a1cb4d6f5a8"
+      "path": "Mathlib/Order/Booleanisation.lean",
+      "first": 75,
+      "last": 78,
+      "sha256": "0fe54c3f1fbea3969b8fad130ae28c7899b5e7145e4b8eb02a394a37d2733c18"
     },
     {
       "id": "math-015",
-      "title": "lemma ceil_div_ceil_inv_sub_one",
+      "title": "theorem norm_mkPiAlgebra",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Algebra/Order/Floor/Ring.lean",
-      "first": 822,
-      "last": 830,
-      "sha256": "515794a5a4f169bd2bfd5f0af67f23dd80d9151eb1e50f7f19c666d330768bfe"
+      "path": "Mathlib/Analysis/Normed/Module/Multilinear/Basic.lean",
+      "first": 734,
+      "last": 740,
+      "sha256": "eb721332672b18fcc0b53b2b198361c197e0261d861badb825038181c10610bf"
     },
     {
       "id": "math-016",
-      "title": "theorem Zag.symm",
+      "title": "lemma isIso_π_f",
       "source": "mathlib4-basic",
-      "path": "Mathlib/CategoryTheory/IsConnected.lean",
-      "first": 313,
-      "last": 313,
-      "sha256": "dd66109d44e4dce6adaeb820436ac9eedcfebba12ba946d7a1cbb6608fd25b61"
+      "path": "Mathlib/Algebra/Homology/Factorizations/CM5a.lean",
+      "first": 275,
+      "last": 279,
+      "sha256": "f913004b2c3b9fa66a08e62bbcafbfc4247618b68bc3a4b5bbd6ae334e695457"
     },
     {
       "id": "math-017",
-      "title": "lemma val_one",
+      "title": "theorem catalanSeries_sq_mul_X_add_one",
       "source": "mathlib4-basic",
-      "path": "Mathlib/RingTheory/Bialgebra/GroupLike.lean",
-      "first": 73,
-      "last": 73,
-      "sha256": "6c9cb7312b5b1bc21ef2ee57653a76127b6c68cef93dd1352b9ddbfc55f530d9"
+      "path": "Mathlib/RingTheory/PowerSeries/Catalan.lean",
+      "first": 50,
+      "last": 56,
+      "sha256": "2ced8f896072082961c630d74e22c16494e72da0334f1d454979a4cc636b6bc1"
     },
     {
       "id": "math-018",
-      "title": "theorem det_comm",
+      "title": "theorem of_iso",
       "source": "mathlib4-basic",
-      "path": "Mathlib/LinearAlgebra/Determinant.lean",
-      "first": 77,
-      "last": 78,
-      "sha256": "f29ca05b4f88a861f8977733cc78a9d8082793cd2a16c537e05f24db5a2b51e8"
+      "path": "Mathlib/CategoryTheory/Limits/Shapes/ZeroObjects.lean",
+      "first": 108,
+      "last": 114,
+      "sha256": "4bfc4f7eadf92e20acb30a40ca3a17ed0363381766f3c1bbb7e467a354c10d2d"
     },
     {
       "id": "math-019",
-      "title": "lemma le_egirth",
+      "title": "theorem epi_snd_of_isLimit",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Combinatorics/SimpleGraph/Girth.lean",
-      "first": 32,
-      "last": 34,
-      "sha256": "57c93e8e749ace960ddb9e8c824ccd3853341f748a2fe50f6fffc08430d4b7cd"
+      "path": "Mathlib/CategoryTheory/Abelian/Basic.lean",
+      "first": 708,
+      "last": 711,
+      "sha256": "e9cc270c9781b8aeb7cc3744ada3297d6cd1238a57baf0d54f8578bc5b513e65"
     },
     {
       "id": "math-020",
-      "title": "theorem apply_eq_zero_iff",
+      "title": "theorem Icc_mul_Ico_subset",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Probability/ProbabilityMassFunction/Basic.lean",
-      "first": 92,
-      "last": 93,
-      "sha256": "97d6f6dab4d64ef93374b995750bede0b258ce914a21a139d482e44d0f14c9ee"
+      "path": "Mathlib/Algebra/Order/Group/Pointwise/Interval.lean",
+      "first": 81,
+      "last": 86,
+      "sha256": "6e130a2c3a5cab24da9fb739cc1da053df31bec73815867b1e7895399dd805d9"
     },
     {
       "id": "math-021",
-      "title": "inductive Palindrome",
+      "title": "lemma mabs_eq_mabs",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Data/List/Palindrome.lean",
-      "first": 42,
-      "last": 45,
-      "sha256": "0d864db86e256eb72517e4290a81252ccaac10df4001472873defa73de8b89c7"
+      "path": "Mathlib/Algebra/Order/Group/Unbundled/Abs.lean",
+      "first": 210,
+      "last": 213,
+      "sha256": "d9691b790734829fa4681d571fd6b1c95b6dfb9fd36307be1bd3d945e0cfeebd"
     },
     {
       "id": "math-022",
-      "title": "lemma probReal_univ",
+      "title": "theorem measure_toMeasurable",
       "source": "mathlib4-basic",
-      "path": "Mathlib/MeasureTheory/Measure/Typeclasses/Probability.lean",
-      "first": 118,
-      "last": 118,
-      "sha256": "73a2b3b7d449eaee53ffea77843cd3cdc0dac353e25582c81b6d299889a19f63"
+      "path": "Mathlib/MeasureTheory/Measure/MeasureSpaceDef.lean",
+      "first": 360,
+      "last": 365,
+      "sha256": "4b30feb697ac0cc9bfa29209e43a669c0ff73c16a16b84820b207cdb2958e60e"
     },
     {
       "id": "math-023",
-      "title": "theorem zero",
+      "title": "structure IsKolmogorovProcess",
       "source": "mathlib4-basic",
-      "path": "Mathlib/MeasureTheory/Integral/FinMeasAdditive.lean",
-      "first": 66,
-      "last": 66,
-      "sha256": "a8ad42020bf827c51f15160d57a658ad55f6d7b2b370073d9320e41247ab538e"
+      "path": "Mathlib/Probability/Process/Kolmogorov.lean",
+      "first": 55,
+      "last": 59,
+      "sha256": "b8f3a6ed4edf4aa847783c58d3b80eb81f31444a7c2186a675faef13741e338f"
     },
     {
       "id": "math-024",
-      "title": "lemma signedDist_vadd_vadd",
+      "title": "lemma isCover_iff_subset_cthickening",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Geometry/Euclidean/SignedDist.lean",
-      "first": 141,
-      "last": 142,
-      "sha256": "c7d99032beb99000149ed3479f93f8f159ac6d039a85bcdad105b9317eb81072"
+      "path": "Mathlib/Topology/MetricSpace/Cover.lean",
+      "first": 144,
+      "last": 147,
+      "sha256": "1018f5619eac5e8c7e21593471b9a25fa13b6935bcb39d9e43f178272a455097"
     },
     {
       "id": "math-025",
-      "title": "lemma coe_le_coe",
+      "title": "theorem coe_inv",
       "source": "mathlib4-basic",
-      "path": "Mathlib/MeasureTheory/Function/SimpleFunc.lean",
-      "first": 679,
-      "last": 679,
-      "sha256": "e0d5f4a291776ae6f29100e76387146ab92d515f93d91768714f5b46f409faea"
+      "path": "Mathlib/Topology/Algebra/UniformField.lean",
+      "first": 109,
+      "last": 116,
+      "sha256": "c08c041ef571844040099e137f399c840d18aff9267a296edd692973b38fe6c4"
     },
     {
       "id": "math-026",
-      "title": "theorem IsCoprime.mul_dvd",
+      "title": "lemma toSubspaceUnit_isMono",
       "source": "mathlib4-basic",
-      "path": "Mathlib/RingTheory/Coprime/Basic.lean",
-      "first": 125,
-      "last": 132,
-      "sha256": "c7d3cf67a1e4be8b2e7e308aba9f9085bcd6856ffdfe5c529a84f500be8adec3"
+      "path": "Mathlib/Combinatorics/HalesJewett.lean",
+      "first": 220,
+      "last": 224,
+      "sha256": "d35af4829ba448a539484ca907bda85929e2422f67b89bd0da0e67c125f36513"
     },
     {
       "id": "math-027",
-      "title": "lemma lt_def",
+      "title": "lemma mem_span",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Data/DFinsupp/Order.lean",
-      "first": 71,
-      "last": 71,
-      "sha256": "9904aea14133b879cbc30aa8f2389b4b4f99842f0cb7e674bca70b98cdf925e6"
+      "path": "Mathlib/Geometry/Convex/Cone/Pointed.lean",
+      "first": 464,
+      "last": 468,
+      "sha256": "bb3738f7375e457aa249fde8f2d781725f512d1ad4ffbb1f26a3a7f4defb6f2c"
     },
     {
       "id": "math-028",
-      "title": "lemma disjointSum_comm",
+      "title": "theorem zpow_add",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Combinatorics/Matroid/Sum.lean",
-      "first": 282,
-      "last": 286,
-      "sha256": "9f9a757545b397dd6b23f549e122161281e09d7bc9edda546debc444ea183f1a"
+      "path": "Mathlib/LinearAlgebra/Matrix/ZPow.lean",
+      "first": 150,
+      "last": 154,
+      "sha256": "eb98f2f0c160396bcd4cbc4de6553a3a74527c1e2792bb0c874376f97a3a57b1"
     },
     {
       "id": "math-029",
-      "title": "theorem sub_domain",
+      "title": "inductive limitsClosure",
       "source": "mathlib4-basic",
-      "path": "Mathlib/LinearAlgebra/LinearPMap.lean",
-      "first": 551,
-      "last": 551,
-      "sha256": "4a243acbffce4ff018345c2a1d455ff7bf899e78ac24cfa749e42233bd3c6760"
+      "path": "Mathlib/CategoryTheory/ObjectProperty/LimitsClosure.lean",
+      "first": 34,
+      "last": 38,
+      "sha256": "add646f2f87d1eed39ee9c38e6e898b7c5445a9abf13ebd2964bb8de7b1f8cc7"
     },
     {
       "id": "math-030",
-      "title": "theorem projIic_of_mem",
+      "title": "theorem linearIndependent_leftExact",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Order/Interval/Set/ProjIcc.lean",
-      "first": 96,
-      "last": 96,
-      "sha256": "9d23e2fa9107eabf4abbf97769e31d21dd7682575f79824cb303880ade8018e7"
+      "path": "Mathlib/Algebra/Category/ModuleCat/Free.lean",
+      "first": 70,
+      "last": 76,
+      "sha256": "c71e4017ea40dd44be4731531563bfd2f1a24475926bd7ce3ff00b984bac4db5"
     },
     {
       "id": "math-031",
-      "title": "def dynkinGraph",
+      "title": "class IsManifold",
       "source": "mathlib4-basic",
-      "path": "Mathlib/LinearAlgebra/Matrix/Cartan/Classification.lean",
-      "first": 358,
-      "last": 358,
-      "sha256": "53ab35c0dd38c9bdd6c5c5cdd9ee9d35ad8f6f565e830b4e991ba545ada5c208"
+      "path": "Mathlib/Geometry/Manifold/IsManifold/Basic.lean",
+      "first": 777,
+      "last": 781,
+      "sha256": "599347a27d358222c7fe649920aaa114a06bcf4b465c981f3d43545a2ddbc1c8"
     },
     {
       "id": "math-032",
-      "title": "lemma flip_pt",
+      "title": "structure IsFoelner",
       "source": "mathlib4-basic",
-      "path": "Mathlib/CategoryTheory/Limits/Shapes/Pullback/PullbackCone.lean",
-      "first": 308,
-      "last": 308,
-      "sha256": "26ad42aaaddd7515d4094edadf610a21158868998c56fcdfb5e7e9caf239154d"
+      "path": "Mathlib/MeasureTheory/Group/FoelnerFilter.lean",
+      "first": 87,
+      "last": 92,
+      "sha256": "9e43f13512f836160f4c2c7164166fcab8c63a9f256fbc75eb5e73bad091643b"
     },
     {
       "id": "math-033",
-      "title": "theorem toSignedMeasure_zero",
+      "title": "theorem refl",
       "source": "mathlib4-basic",
-      "path": "Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.lean",
-      "first": 151,
-      "last": 154,
-      "sha256": "a9121363ba956d4c2247e8af75df2bf4d46610c4620e48f64a0787898d233254"
+      "path": "Mathlib/MeasureTheory/Function/AbsolutelyContinuous.lean",
+      "first": 195,
+      "last": 202,
+      "sha256": "6aa326476cb30291005ecab9cb2c5c5f618806536e5105f6a4e0f1f1fca9e2e0"
     },
     {
       "id": "math-034",
-      "title": "theorem refl_symm",
+      "title": "theorem isBigO_proximity_characteristic",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Topology/MetricSpace/DilationEquiv.lean",
-      "first": 110,
-      "last": 110,
-      "sha256": "89ea01152e7b86717c1a6ff4a6acb65284ef9146f4177be096eebd61d73d8801"
+      "path": "Mathlib/Analysis/Complex/ValueDistribution/CharacteristicFunction.lean",
+      "first": 137,
+      "last": 141,
+      "sha256": "8997b2f1a6e59e14b26918e1d85fdee6a41dc5c7cf50a5047834c4ea10451cf5"
     },
     {
       "id": "math-035",
-      "title": "lemma primorial_eq_prod_primesLE",
+      "title": "theorem baseChange_le_iff",
       "source": "mathlib4-basic",
-      "path": "Mathlib/NumberTheory/Primorial.lean",
-      "first": 39,
-      "last": 39,
-      "sha256": "6032279f23d02fcc8b6f525a0167fa54624754500d83c5021581290a12d1172d"
+      "path": "Mathlib/RingTheory/Flat/FaithfullyFlat/Basic.lean",
+      "first": 633,
+      "last": 637,
+      "sha256": "71485fc255e74f9fed6b3cd703859b9e15a33cfa0fac6164dffb0290e92092cf"
     },
     {
       "id": "math-036",
-      "title": "lemma IsOrthogonal.symm",
+      "title": "theorem Finite.einfsep",
       "source": "mathlib4-basic",
-      "path": "Mathlib/LinearAlgebra/RootSystem/Defs.lean",
-      "first": 591,
-      "last": 591,
-      "sha256": "b2bda7139c707c5608fb12ea481fb70a2af5155bcdf8024ab9a1576894a59a63"
+      "path": "Mathlib/Topology/MetricSpace/Infsep.lean",
+      "first": 149,
+      "last": 152,
+      "sha256": "7f414e54e152d4dabe139dd6fa0060a71a7b88359998b97bcf3baed2954b6feb"
     },
     {
       "id": "math-037",
-      "title": "theorem conjugateEquiv_symm_id",
+      "title": "lemma eRank_le_card_height",
       "source": "mathlib4-basic",
-      "path": "Mathlib/CategoryTheory/Bicategory/Adjunction/Mate.lean",
-      "first": 433,
-      "last": 435,
-      "sha256": "18e9dc280e1e83b9af394819e8170971c6cdb9d54d7299e2c69344c9db981096"
+      "path": "Mathlib/LinearAlgebra/Matrix/Rank.lean",
+      "first": 122,
+      "last": 126,
+      "sha256": "69aa569cca21d6878232eda9a1b24d765b543c8065a1ab6a523a14c048472c2d"
     },
     {
       "id": "math-038",
-      "title": "theorem card_Ici",
+      "title": "inductive IsPoly",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Order/Interval/Finset/Fin.lean",
-      "first": 880,
-      "last": 882,
-      "sha256": "769eb36f4ae99bbcb75897bfb181f63ecec0a9d152231ce1ccfe66b53cbb34ed"
+      "path": "Mathlib/NumberTheory/Dioph.lean",
+      "first": 78,
+      "last": 82,
+      "sha256": "2a491a88586a8b7e662a3f04e7b676e3a95103b29cea3816c903c442cdd249e4"
     },
     {
       "id": "math-039",
-      "title": "theorem partOfVertex_ne_of_adj",
+      "title": "theorem permMatrix_l2_opNorm_eq",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Combinatorics/SimpleGraph/Partition.lean",
-      "first": 91,
-      "last": 95,
-      "sha256": "73c978e711bf901a245cc0e366fbc8d4f82217bf06288842e801846e737975ea"
+      "path": "Mathlib/LinearAlgebra/Matrix/Permutation.lean",
+      "first": 114,
+      "last": 118,
+      "sha256": "997ff64eae98db3ca13c0feba1576e1e632a0843ccb6b9e2118da870d4855cce"
     },
     {
       "id": "math-040",
-      "title": "theorem one",
+      "title": "theorem isEmbedding_coeFn",
       "source": "mathlib4-basic",
-      "path": "Mathlib/RingTheory/WittVector/Basic.lean",
-      "first": 93,
-      "last": 93,
-      "sha256": "e8150f8912bac2e3a1ade0a7e328fcc6b7254fd16e9e5f106a780b8619a29cdc"
+      "path": "Mathlib/Topology/Algebra/Module/Spaces/PointwiseConvergenceCLM.lean",
+      "first": 94,
+      "last": 98,
+      "sha256": "4185f32b06a157f55a0cf5d1a7dc471da57558c5ad34ffdecbcdb27b0da5f255"
     },
     {
       "id": "math-041",
-      "title": "lemma measurable_toAdd",
+      "title": "lemma aux",
       "source": "mathlib4-basic",
-      "path": "Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean",
-      "first": 85,
-      "last": 85,
-      "sha256": "eedc4ce12a206258b2a983079b03959981ccaf40d307cbf0dea9b25a6b6b388c"
+      "path": "Mathlib/Combinatorics/SimpleGraph/Triangle/Removal.lean",
+      "first": 66,
+      "last": 70,
+      "sha256": "6f9c117635c343956d85b1aa8fc374d68a1ff9dc0db5c1912ef2b3d4ff4946d5"
     },
     {
       "id": "math-042",
-      "title": "theorem ball_eq_Ioo",
+      "title": "inductive MemSpan",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Topology/Instances/Int.lean",
-      "first": 54,
-      "last": 55,
-      "sha256": "b51df0d20ff4670a5fd376615ea720dc90f352417d00f9584cfc3643e4807ba3"
+      "path": "Mathlib/LinearAlgebra/Projectivization/Subspace.lean",
+      "first": 76,
+      "last": 80,
+      "sha256": "066ddb83cdee62c39c8a64c7fb5aa84b083c5e05b1551441c2fbfbcae6cf8aea"
     },
     {
       "id": "math-043",
-      "title": "theorem expand_eval",
+      "title": "lemma map_id'",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Algebra/Polynomial/Expand.lean",
-      "first": 170,
-      "last": 173,
-      "sha256": "0a8b73a7f67ba57b91e20add4e4d0f1095609b6660b7548aeaa7c9292cf033fb"
+      "path": "Mathlib/Probability/Kernel/Composition/MapComap.lean",
+      "first": 95,
+      "last": 100,
+      "sha256": "1687978805fe0efea3e043da9a3ae428afc045f62d851f7d98f09dd128f6a9e2"
     },
     {
       "id": "math-044",
-      "title": "lemma id_apply",
+      "title": "lemma iIndepSets_congr",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Geometry/Manifold/Category/MfldCat/OfModel.lean",
-      "first": 109,
-      "last": 109,
-      "sha256": "d5c8383c16fd311e12287c0729f839706687ce703c1750cbe0cdf11c65aab08c"
+      "path": "Mathlib/Probability/Independence/Kernel/Indep.lean",
+      "first": 135,
+      "last": 143,
+      "sha256": "e1e179aeeca54d7eb9110e6e59f7c976310e6d34b37e128f9ce643d50b58f13f"
     },
     {
       "id": "math-045",
-      "title": "lemma ofVal_ratCast",
+      "title": "class _root_.BoundarylessManifold",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Topology/Algebra/Valued/WithVal.lean",
-      "first": 375,
-      "last": 375,
-      "sha256": "f30c252a792f33366c9a1b3daf85770b0e282980ef095f19f9afe4e37ff720a0"
+      "path": "Mathlib/Geometry/Manifold/IsManifold/InteriorBoundary.lean",
+      "first": 168,
+      "last": 172,
+      "sha256": "673fc734930a19c92fbf8d39398c03f2ee39524c8e2b0f0a63d355c46b48aaab"
     },
     {
       "id": "math-046",
-      "title": "theorem symmDiff_of_ge",
+      "title": "theorem le_floor_add_floor",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Order/SymmDiff.lean",
-      "first": 130,
-      "last": 132,
-      "sha256": "868261d22f328d6a97c1bd98ca96f66446f61dad0e922c52f206ae226b8fdaa9"
+      "path": "Mathlib/Algebra/Order/Floor/Ring.lean",
+      "first": 199,
+      "last": 204,
+      "sha256": "f9a7c7ff2fadd569e26432ced07e6e06abba5d75b1e495ee716c2a6b96254f16"
     },
     {
       "id": "math-047",
-      "title": "lemma nonempty_uIoo",
+      "title": "theorem smooth_iff_locally_isStandardSmooth",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Order/Interval/Set/UnorderedInterval.lean",
-      "first": 373,
-      "last": 374,
-      "sha256": "604d7856251f2e2a2cfc7cbbcfa1ded8b9031ab2bfff422b298916be55579ae2"
+      "path": "Mathlib/RingTheory/RingHom/LocallyStandardSmooth.lean",
+      "first": 43,
+      "last": 47,
+      "sha256": "59e34376cab5cb5d34c0069f53f3d0579684049020f79b0797672ee48928e1e4"
     },
     {
       "id": "math-048",
-      "title": "theorem EqOn.mono",
+      "title": "theorem arsinh_neg",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Data/Set/Function.lean",
-      "first": 83,
-      "last": 83,
-      "sha256": "fe93276920390703a5c11b02f22a5480abde2d1ac2318b5758bb7ee7943fee9b"
+      "path": "Mathlib/Analysis/SpecialFunctions/Arsinh.lean",
+      "first": 66,
+      "last": 71,
+      "sha256": "5212691ebbcfc790ec8aeac87fdec583d94fefe3f40fcbc051c05d226670d695"
     },
     {
       "id": "math-049",
-      "title": "lemma dual_eq_dual_id_map",
+      "title": "lemma inner_ortho_nonneg",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Geometry/Convex/Cone/Dual.lean",
-      "first": 126,
-      "last": 126,
-      "sha256": "23b1c1674d979c590b20f9e12ecc414e47b4c6ace6eb1e5ba26fcb935eb794d4"
+      "path": "Mathlib/Geometry/Euclidean/Angle/Unoriented/TriangleInequality.lean",
+      "first": 35,
+      "last": 38,
+      "sha256": "197c035f26aecb26407e880182e8596d87d8f07dd62c3f7e2424b02b6098164e"
     },
     {
       "id": "math-050",
-      "title": "theorem norm_def",
+      "title": "theorem le_cofinite_iff_boundary",
       "source": "mathlib4-basic",
-      "path": "Mathlib/NumberTheory/NumberField/FiniteAdeleRing.lean",
-      "first": 110,
-      "last": 110,
-      "sha256": "eaf6652087222be8664918dd59f79747833f5d66a261de3c45774f20507377c0"
+      "path": "Mathlib/Order/Filter/Cofinite.lean",
+      "first": 296,
+      "last": 305,
+      "sha256": "d5f8ccc1d3955e4f2b35e5415da0857de292eb32d20773e6dc0a035aeadc30ff"
     },
     {
       "id": "math-051",
-      "title": "theorem image_succ_Ici",
+      "title": "theorem neg_toSimpleFunc",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Order/Interval/Set/Fin.lean",
-      "first": 753,
-      "last": 753,
-      "sha256": "5a8d137912eb4b258cb2e6f3462e05353ebb10082c0f451f70bd07a974ae8e07"
+      "path": "Mathlib/MeasureTheory/Function/SimpleFuncDenseLp.lean",
+      "first": 593,
+      "last": 597,
+      "sha256": "0ae95577722e5a99ae0e33436dc9fc6d27d08601400f81436531a6ba917d6888"
     },
     {
       "id": "math-052",
-      "title": "def HarmonicAt",
+      "title": "theorem stronglyAdapted",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Analysis/InnerProductSpace/Harmonic/Basic.lean",
-      "first": 41,
-      "last": 41,
-      "sha256": "e0f5126e97c23a6d9f309806eb1b3570d750bf01eeb91fc069b3d96b2785ea97"
+      "path": "Mathlib/Probability/Process/Adapted.lean",
+      "first": 275,
+      "last": 280,
+      "sha256": "66489aea43ebb3b96ee3d440fad02f67c7c8bba1832b639b0ed0a57f8d542477"
     },
     {
       "id": "math-053",
-      "title": "theorem einfsep_pair",
+      "title": "def Presheaf.classifier",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Topology/MetricSpace/Infsep.lean",
-      "first": 177,
-      "last": 180,
-      "sha256": "52f69129607303bcce7a42716edbbbc5d2df0148bc9b9174bbd6865dcdb3e7e5"
+      "path": "Mathlib/CategoryTheory/Topos/Sheaf.lean",
+      "first": 115,
+      "last": 119,
+      "sha256": "9e4c8089f721a191cdce9837b08963a13524f1aeea7958b23dfd5fe847435193"
     },
     {
       "id": "math-054",
-      "title": "theorem inv",
+      "title": "theorem nodup_sublists'",
       "source": "mathlib4-basic",
-      "path": "Mathlib/NumberTheory/Padics/PadicVal/Basic.lean",
-      "first": 253,
-      "last": 258,
-      "sha256": "7757afcf29f31fc73ece8733e1b4256f0eb9ba77ef28856d96568cec57792726"
+      "path": "Mathlib/Data/List/Sublists.lean",
+      "first": 324,
+      "last": 330,
+      "sha256": "a724fb34c9771acd0fc7efeb8ce65fc37de334c4ec316edcc21c2c1f3ad98d18"
     },
     {
       "id": "math-055",
-      "title": "lemma conjTranspose_invOf",
+      "title": "theorem dedup_append",
       "source": "mathlib4-basic",
-      "path": "Mathlib/LinearAlgebra/Matrix/Invertible.lean",
-      "first": 89,
-      "last": 89,
-      "sha256": "4ad7110c884456bd9066b076272707a7666f9f199bb1399e8a7f8cde52534e23"
+      "path": "Mathlib/Data/List/Dedup.lean",
+      "first": 131,
+      "last": 137,
+      "sha256": "44979054b4c285249a75bcbf4f4d9add644ab65959c1246f6edbbd5dbadbb1c0"
     },
     {
       "id": "math-056",
-      "title": "lemma condVar_of_not_le",
+      "title": "class ContMDiffVectorBundle",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Probability/CondVar.lean",
-      "first": 54,
-      "last": 54,
-      "sha256": "7192502fc59233125a086686be476806f66bfd081675ffabe1d16a0f64d5db10"
+      "path": "Mathlib/Geometry/Manifold/VectorBundle/Basic.lean",
+      "first": 307,
+      "last": 311,
+      "sha256": "d37412609e75472e1c073d9a0172ff559c511b298e9177bf4614eb304ba6067a"
     },
     {
       "id": "math-057",
-      "title": "theorem extend_target_subset_range",
+      "title": "theorem ordConnectedComponent_mem_nhds",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Geometry/Manifold/IsManifold/ExtChartAt.lean",
-      "first": 164,
-      "last": 164,
-      "sha256": "9a730b03a0c9066fa08965035b4a26fabba2ae644741d3b49970f8b379d79a50"
+      "path": "Mathlib/Topology/Order/T5.lean",
+      "first": 29,
+      "last": 33,
+      "sha256": "bcf12e770036d0403fb486d3b59c13c1090452acace646517fd0f19b89aa6c61"
     },
     {
       "id": "math-058",
-      "title": "def CondIndepSets",
+      "title": "theorem adjugate_mul",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Probability/Independence/Conditional.lean",
-      "first": 94,
-      "last": 96,
-      "sha256": "499914e9453d6cde4883cb30b87ca5c6fb8f81533c861c42a05d73f5c1f29b62"
+      "path": "Mathlib/LinearAlgebra/Matrix/Adjugate.lean",
+      "first": 266,
+      "last": 270,
+      "sha256": "c572e9b20a72d887b72bd41b0534286cd3d1b44776790ce3d0972cd1ebf11302"
     },
     {
       "id": "math-059",
-      "title": "def toOrderMonoidWithZeroHom",
+      "title": "theorem nodup_iff_ne_cons_cons",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Algebra/Order/Hom/MonoidWithZero.lean",
-      "first": 317,
-      "last": 317,
-      "sha256": "f5e73f092eeedeaf2ef63e34e095fd3246c7a5f193a81cff9d5556756ba28340"
+      "path": "Mathlib/Data/Multiset/Replicate.lean",
+      "first": 161,
+      "last": 165,
+      "sha256": "552642fa750d0a277fdb75387cbcdae5d1494a8872bae5d19255420e64d65526"
     },
     {
       "id": "math-060",
-      "title": "theorem congr",
+      "title": "lemma mulHeight_one",
       "source": "mathlib4-basic",
-      "path": "Mathlib/MeasureTheory/Measure/NullMeasurable.lean",
-      "first": 128,
-      "last": 130,
-      "sha256": "4eb7066172d83b3c6eff347ea34f2a88a138c901ef29ab3d2633ee8210ee43d3"
+      "path": "Mathlib/NumberTheory/Height/Basic.lean",
+      "first": 243,
+      "last": 249,
+      "sha256": "fcdeae4fbcef2e48512ac87ee7408953125b3f0a7eb517ef5363dcee16581c8c"
     },
     {
       "id": "math-061",
-      "title": "theorem stronglyMeasurable_limitProcess",
+      "title": "lemma isStrictlyPositive_conjSqrt_iff",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Probability/Process/LimitProcess.lean",
-      "first": 169,
-      "last": 172,
-      "sha256": "836c8d4da89b29758ebf97f45567f0988422baa1dffd6b8d9d9f0b3dccafacf8"
+      "path": "Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Rpow/ConjSqrt.lean",
+      "first": 57,
+      "last": 62,
+      "sha256": "510c8784434617971add7a4a6e95eb945d9dc860002a4eb94f3a51f900bd0cc0"
     },
     {
       "id": "math-062",
-      "title": "def FilteredFinalModel",
+      "title": "theorem rayleighQuotient_le_norm",
       "source": "mathlib4-basic",
-      "path": "Mathlib/CategoryTheory/Filtered/FinallySmall.lean",
-      "first": 88,
-      "last": 88,
-      "sha256": "5e08a2a8d24018c542e22dc607a4041333c7e54dda188a84c9e6a6e4a5884690"
+      "path": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+      "first": 112,
+      "last": 115,
+      "sha256": "af645a634774604b8064636f99b60db77049f6db955029c9c9d26031bbb85331"
     },
     {
       "id": "math-063",
-      "title": "lemma setBernoulli_zero",
+      "title": "lemma continuousAt_zpow",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Probability/Distributions/SetBernoulli.lean",
-      "first": 67,
-      "last": 68,
-      "sha256": "2bc2a8b6050f57dca0412dccbd7e2399b834d323e28538cc38329fc6484e95c8"
+      "path": "Mathlib/Analysis/Normed/Field/Lemmas.lean",
+      "first": 259,
+      "last": 265,
+      "sha256": "15d318b99480faa73c1ea2d0f609332177efba0636cc7d29a50d3c449bd78a0c"
     },
     {
       "id": "math-064",
-      "title": "example Semiring.toNatAlgebra",
+      "title": "example declaration",
       "source": "mathlib4-basic",
-      "path": "Mathlib/LinearAlgebra/Complex/Module.lean",
-      "first": 113,
-      "last": 114,
-      "sha256": "eb2d03b8d9362bbee01ad0239528c307eed6e10ebe67bc5603c14d6bb1a25fc8"
+      "path": "Mathlib/Data/Finsupp/MonomialOrder/DegLex.lean",
+      "first": 239,
+      "last": 244,
+      "sha256": "132e333c47cd9b5cc99806b39886a76133bf5cadaa72b382051b6d9dbc0c5f26"
     },
     {
       "id": "math-065",
-      "title": "theorem DirSupInaccOn.of_isEmpty",
+      "title": "theorem Complex.Gamma_one_half_eq",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Order/DirSupClosed.lean",
-      "first": 72,
-      "last": 72,
-      "sha256": "6b67998176a9776804972a77580bb5856d690642279ee6a56537f4bb3d8846ff"
+      "path": "Mathlib/Analysis/SpecialFunctions/Gaussian/GaussianIntegral.lean",
+      "first": 319,
+      "last": 322,
+      "sha256": "fc5264331581b5e4ca9743f16d0eafd65d74023f7312ec4027fab30f783cd8d9"
     },
     {
       "id": "math-066",
-      "title": "lemma toPointedCone_le",
+      "title": "def Cofork.ext",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Geometry/Convex/Cone/Face/Lattice.lean",
-      "first": 64,
-      "last": 64,
-      "sha256": "584c12bc0a0498cda0704dcfc64497472e88f4754766dc55cb2bbcc689e4ac08"
+      "path": "Mathlib/CategoryTheory/Limits/Shapes/Equalizers.lean",
+      "first": 561,
+      "last": 568,
+      "sha256": "449f554d1b6c97a529fe2f4ffcd30f01e36f55472c0f6b0a50e3e72d01c53774"
     },
     {
       "id": "math-067",
-      "title": "lemma norm_cfcHom",
+      "title": "lemma spanning_iff_eRk_le'",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Isometric.lean",
-      "first": 62,
-      "last": 64,
-      "sha256": "7d9f13a7f0e7f59692330b22fcdf8fabd9bdcbaada5d51d361b21495e4149d73"
+      "path": "Mathlib/Combinatorics/Matroid/Rank/ENat.lean",
+      "first": 569,
+      "last": 573,
+      "sha256": "a12ff844de3f8c57b81b59f9012f52941e41010c27177e61c50a0e74fa9114fd"
     },
     {
       "id": "math-068",
-      "title": "lemma valuation_p_ne_zero",
+      "title": "theorem turanDensity_le_one",
       "source": "mathlib4-basic",
-      "path": "Mathlib/NumberTheory/Padics/ValuativeRel.lean",
-      "first": 40,
-      "last": 41,
-      "sha256": "6f595fbea49b8491429f1b1172c4708fae480f076824e217c7513b903b0c56a9"
+      "path": "Mathlib/Combinatorics/SimpleGraph/Extremal/TuranDensity.lean",
+      "first": 106,
+      "last": 110,
+      "sha256": "77cfc1e615761699a1dcd973cc0f6a0f6dba56368e218567a0436a5f0859b2c5"
     },
     {
       "id": "math-069",
-      "title": "def Λ₀",
+      "title": "def lmul''",
       "source": "mathlib4-basic",
-      "path": "Mathlib/NumberTheory/LSeries/AbstractFuncEq.lean",
-      "first": 379,
-      "last": 379,
-      "sha256": "33e5a8792918d833f933713177bf4a5e22ddf814428e137e3654346eea8df9d4"
+      "path": "Mathlib/RingTheory/TensorProduct/Maps.lean",
+      "first": 769,
+      "last": 775,
+      "sha256": "3b48ef63c1ecc48650285018c590d17edab69fd9c2cfce2545f35d33148ca419"
     },
     {
       "id": "math-070",
-      "title": "theorem rank_real_complex'.",
+      "title": "lemma discriminant_eq_q_prod",
       "source": "mathlib4-basic",
-      "path": "Mathlib/LinearAlgebra/Complex/FiniteDimensional.lean",
-      "first": 37,
-      "last": 38,
-      "sha256": "666adeb7708be5540330df67bbd39d9799cea81c0aa204b1aafee5b0bd22a060"
+      "path": "Mathlib/NumberTheory/ModularForms/Discriminant.lean",
+      "first": 112,
+      "last": 117,
+      "sha256": "bc977428e444c67b66d5a9695ace38d86c4aaab53dc2e9a0523ea2bfc5d817b3"
     },
     {
       "id": "math-071",
-      "title": "lemma hom_comp",
+      "title": "lemma StandardEtalePresentation.hom_ext",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Algebra/Category/CommHopfAlgCat.lean",
-      "first": 88,
-      "last": 88,
-      "sha256": "6282299a7428048241b34d70c39ebbd51cd575636cf99b3b79f42fd0027cf71b"
+      "path": "Mathlib/RingTheory/Etale/StandardEtale.lean",
+      "first": 343,
+      "last": 348,
+      "sha256": "bf6a45bb217fc96e967680d8abce1fc98bdc46215151f726c75699eb8119fd3d"
     },
     {
       "id": "math-072",
-      "title": "theorem moebius_apply_one",
+      "title": "def domDomCongr",
       "source": "mathlib4-basic",
-      "path": "Mathlib/NumberTheory/ArithmeticFunction/Moebius.lean",
-      "first": 69,
-      "last": 69,
-      "sha256": "ff5b3ebdc53cab1d678d103a64c344cfe36eb41a297bdd7a49bbd0a7822e79c8"
+      "path": "Mathlib/LinearAlgebra/TensorProduct/SymmetricMap.lean",
+      "first": 339,
+      "last": 343,
+      "sha256": "1ca2c1b489f2812a4e54407ecf5f6ca537547e4f3ed676bdb69a6cbe996c09ba"
     },
     {
       "id": "math-073",
-      "title": "def evalWord",
+      "title": "theorem chainHeight_coe_univ",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Combinatorics/Quiver/Schreier.lean",
-      "first": 196,
-      "last": 196,
-      "sha256": "c83aecf48a19b3c233b39c13830f008c21b122bb41a29dd75bf102fec190c224"
+      "path": "Mathlib/Order/Height.lean",
+      "first": 161,
+      "last": 165,
+      "sha256": "771fc939d8020de428d369968643d8f0d3bedc3a63aa76903967c215596c6ef8"
     },
     {
       "id": "math-074",
-      "title": "theorem vadd_closedBall",
+      "title": "theorem toOuterMeasure_caratheodory",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Analysis/Normed/Module/Seminorm/Basic.lean",
-      "first": 755,
-      "last": 757,
-      "sha256": "86a02cae87dc0dfebf93909806658b28decca5eb52c9367495f3df00e93f79c2"
+      "path": "Mathlib/Probability/ProbabilityMassFunction/Basic.lean",
+      "first": 144,
+      "last": 149,
+      "sha256": "765a568ea9bc05026dc6133c4733c6341391b8a8e0128f2af89b757a9e0d78ef"
     },
     {
       "id": "math-075",
-      "title": "theorem tail_even",
+      "title": "def triangleIndices",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Data/Stream/Init.lean",
-      "first": 396,
-      "last": 399,
-      "sha256": "5ec4d518a3eb093b3258b47e5b31612affe090539010afe65484ca182709f94d"
+      "path": "Mathlib/Combinatorics/Extremal/RuzsaSzemeredi.lean",
+      "first": 119,
+      "last": 126,
+      "sha256": "d1b8c46ee341631f6fb13a940d51eb3ce2da10f4dd95f9b5c0678e833d5ffc7f"
     },
     {
       "id": "math-076",
-      "title": "theorem log_monotone",
+      "title": "theorem prod_le_borel_prod",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Analysis/SpecialFunctions/Log/ENNRealLog.lean",
-      "first": 88,
-      "last": 88,
-      "sha256": "59df6a95b348b1a24e5ac34b607da1df16b76b865d7af07ed0d78677c94924e2"
+      "path": "Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.lean",
+      "first": 644,
+      "last": 648,
+      "sha256": "e14dc5280321a84f03f73e22a57efd3457257dba2348f561dfb9f70b6f33ea94"
     },
     {
       "id": "math-077",
-      "title": "theorem id_comp",
+      "title": "theorem measureReal_sdiff_null'",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Combinatorics/SimpleGraph/Maps.lean",
-      "first": 560,
-      "last": 560,
-      "sha256": "2fb746febd366ffd6287fe90555bd3730b174fcd73bfb0c56dbab39cf96be512"
+      "path": "Mathlib/MeasureTheory/Measure/Real.lean",
+      "first": 309,
+      "last": 313,
+      "sha256": "7d7bb180c8ffc9aad4d025ccda64d4e553b50f039cd9f89908b9cbe9f26dba23"
     },
     {
       "id": "math-078",
-      "title": "lemma mono₁",
+      "title": "lemma strictMono_semilength",
       "source": "mathlib4-basic",
-      "path": "Mathlib/CategoryTheory/Triangulated/Pretriangulated.lean",
-      "first": 314,
-      "last": 314,
-      "sha256": "4f241de4d5de30a9803db728d7e7b30939892d7d6086673ff0555ca06fd3a965"
+      "path": "Mathlib/Combinatorics/Enumerative/DyckWord.lean",
+      "first": 469,
+      "last": 475,
+      "sha256": "55a469205e51eea0350940b53ea18b618d80f67de89af0f0418e19ca8e1ffc4c"
     },
     {
       "id": "math-079",
-      "title": "lemma row_map",
+      "title": "theorem mem_bot",
       "source": "mathlib4-basic",
-      "path": "Mathlib/LinearAlgebra/Matrix/Defs.lean",
-      "first": 745,
-      "last": 745,
-      "sha256": "4238b1f62d79c5627d7601207e602659455a67128be529214d9a9cbc78e8ebb9"
+      "path": "Mathlib/Algebra/Algebra/NonUnitalSubalgebra.lean",
+      "first": 821,
+      "last": 824,
+      "sha256": "24f71fa61bf23604294f0b99998400396654d9c2ff114599037388e4d1ea2eab"
     },
     {
       "id": "math-080",
-      "title": "theorem infinite_deficient",
+      "title": "def add",
       "source": "mathlib4-basic",
-      "path": "Mathlib/NumberTheory/FactorisationProperties.lean",
-      "first": 171,
-      "last": 175,
-      "sha256": "5013cdca08bfac04e0df686ea814bdffff470945c10e45826f17bf4509c22e5a"
+      "path": "Mathlib/CategoryTheory/Shift/Basic.lean",
+      "first": 716,
+      "last": 720,
+      "sha256": "1740f1d21ec66ac5ff6d3a96b972059d42064f8e5ed8f0ad0857f46e5b5445c0"
     },
     {
       "id": "math-081",
-      "title": "lemma BinaryFan.swap_fst",
+      "title": "theorem angle_smul_smul",
       "source": "mathlib4-basic",
-      "path": "Mathlib/CategoryTheory/Limits/Shapes/BinaryProducts/BinaryFan.lean",
-      "first": 316,
-      "last": 316,
-      "sha256": "25ea649f51d362393976e83bb0107d4c5b5df6b60d78ece14dc85aed6ca0f411"
+      "path": "Mathlib/Geometry/Euclidean/Angle/Unoriented/Basic.lean",
+      "first": 48,
+      "last": 51,
+      "sha256": "e5e66319f51467ec9b5b86aba5d7768c93252e841cd4382b0973646bb973f902"
     },
     {
       "id": "math-082",
-      "title": "lemma rlp_pushouts",
+      "title": "theorem of_ringEquiv",
       "source": "mathlib4-basic",
-      "path": "Mathlib/CategoryTheory/MorphismProperty/LiftingProperty.lean",
-      "first": 133,
-      "last": 138,
-      "sha256": "9cee26457b6b4072bccb15de6758de8a48fdc01ecb6a3f6c06122ca72400142e"
+      "path": "Mathlib/NumberTheory/NumberField/Basic.lean",
+      "first": 87,
+      "last": 93,
+      "sha256": "8e681b3346851713ebd33293dc5be069d6390abb1672dd3241ed681efc5dd9d3"
     },
     {
       "id": "math-083",
-      "title": "lemma inf_apply",
+      "title": "theorem continuousAt_add_bot_bot",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Topology/ContinuousMap/Ordered.lean",
-      "first": 64,
-      "last": 64,
-      "sha256": "de772f561bbb2f7b4a1c6fd992642937fa516f3afbb14fb773c9c6917c4c4665"
+      "path": "Mathlib/Topology/Instances/EReal/Lemmas.lean",
+      "first": 422,
+      "last": 426,
+      "sha256": "f11056688d7877a87a22f6804a10abe2effed0acb9228b7ab8ca8cc30ceae997"
     },
     {
       "id": "math-084",
-      "title": "def conductorSet",
+      "title": "theorem hasProd_ite_eq'",
       "source": "mathlib4-basic",
-      "path": "Mathlib/NumberTheory/DirichletCharacter/Basic.lean",
-      "first": 233,
-      "last": 233,
-      "sha256": "caed195e4df1ecfb2ce3a46ffa6091ec86c3bfa77d7c7fec020179a0f33d59e1"
+      "path": "Mathlib/Topology/Algebra/InfiniteSum/Basic.lean",
+      "first": 166,
+      "last": 170,
+      "sha256": "7d8c96b2f7a974507b29b748b6c2a829e7188526d4142169b53b86657e1a09b8"
     },
     {
       "id": "math-085",
-      "title": "theorem neg_rotation",
+      "title": "theorem wittAdd_zero",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Geometry/Euclidean/Angle/Oriented/Rotation.lean",
-      "first": 165,
-      "last": 166,
-      "sha256": "4d45ec25373aca8f4a21c02ef51f4f78a598a44785a9c50f6c865a9c30fa7d8a"
+      "path": "Mathlib/RingTheory/WittVector/Defs.lean",
+      "first": 235,
+      "last": 239,
+      "sha256": "1d3c5dfd914f6e96c0dbc564fbc3f7c1fef355936a46ce60b9d77426ccc2f0a1"
     },
     {
       "id": "math-086",
-      "title": "lemma coeff_one_substInv",
+      "title": "theorem csSup_eq_bot",
       "source": "mathlib4-basic",
-      "path": "Mathlib/RingTheory/PowerSeries/Substitution.lean",
-      "first": 544,
-      "last": 548,
-      "sha256": "0400449ef4c3f7e9731297b32686f2fd0f35939181191ad107eb31e66d4706ad"
+      "path": "Mathlib/Order/ConditionallyCompleteLattice/Basic.lean",
+      "first": 253,
+      "last": 261,
+      "sha256": "2f168b67ec9df6755374b9adbf579bd7adae08edc4dea1fe76fe83a46e6c7ae7"
     },
     {
       "id": "math-087",
-      "title": "lemma intCast_div_eq_divInt",
+      "title": "inductive GeneratePiSystem",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Data/Rat/Defs.lean",
-      "first": 244,
-      "last": 244,
-      "sha256": "bbbc2407c30fcbb4fe34adbfe0d0dad5c8eec279d5ba17bb447097dfd3e3d5b1"
+      "path": "Mathlib/MeasureTheory/PiSystem.lean",
+      "first": 234,
+      "last": 237,
+      "sha256": "18d07839078a28a7b5d0f20813c3da502eaa9cb4f7d8051982f3261c07ea8111"
     },
     {
       "id": "math-088",
-      "title": "lemma order_mul",
+      "title": "inductive IsFiniteLength",
       "source": "mathlib4-basic",
-      "path": "Mathlib/RingTheory/HahnSeries/Multiplication.lean",
-      "first": 1009,
-      "last": 1015,
-      "sha256": "191276eb6b51ed889207331a85dbcbfa8a99626d79ddef9d31c10fe316814b06"
+      "path": "Mathlib/RingTheory/FiniteLength.lean",
+      "first": 30,
+      "last": 33,
+      "sha256": "a7c34c1061924d40e70f04155115c5afd29fc61ddb5ffc7387d9b9288f45ca93"
     },
     {
       "id": "math-089",
-      "title": "def Pointed",
+      "title": "def D",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Geometry/Convex/Cone/Basic.lean",
-      "first": 286,
-      "last": 286,
-      "sha256": "383d49875d936ebc7041029e1b3de88d7533b1feb4746d57cc77cb6f23516c1e"
+      "path": "Mathlib/LinearAlgebra/Matrix/Cartan/Basic.lean",
+      "first": 175,
+      "last": 183,
+      "sha256": "70f5114d8432c672390b5c2ed7984e5035c608bd2bffdbbc8ef889f5d3aa593f"
     },
     {
       "id": "math-090",
-      "title": "def toFun",
+      "title": "theorem g_eq_of_c_eq_one",
       "source": "mathlib4-basic",
-      "path": "Mathlib/RingTheory/PolynomialLaw/Basic.lean",
-      "first": 334,
-      "last": 334,
-      "sha256": "b9d6149e3900718e3e74998dea78bee6d5ebc0e392472540a9b7c4d78e47225d"
+      "path": "Mathlib/NumberTheory/Modular.lean",
+      "first": 330,
+      "last": 335,
+      "sha256": "9e680ba5592e7d5f48890e9e8eed83416c711db5c375abf3fbe70888f2483098"
     },
     {
       "id": "math-091",
-      "title": "theorem repr_zero_mem_span",
+      "title": "theorem characteristic_iff_le_comap",
       "source": "mathlib4-basic",
-      "path": "Mathlib/RingTheory/IsAdjoinRoot.lean",
-      "first": 172,
-      "last": 172,
-      "sha256": "1dba8b34052ef564094e012311ae5e442606990f0b01ed516ac6365f14d16325"
+      "path": "Mathlib/Algebra/Group/Subgroup/Basic.lean",
+      "first": 349,
+      "last": 353,
+      "sha256": "7f791e577d174bbbbca053106c399135560f093e805a60064b835612c1519beb"
     },
     {
       "id": "math-092",
-      "title": "theorem union_mem_nhdsSet",
+      "title": "theorem eval₂_T",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Topology/NhdsSet.lean",
-      "first": 164,
-      "last": 166,
-      "sha256": "f946ae37f2ee629ca58e6100895d6f452800df42f09cda8752ce89dc2783ac7b"
+      "path": "Mathlib/Algebra/Polynomial/Laurent.lean",
+      "first": 552,
+      "last": 558,
+      "sha256": "b2e464c87607c2caa7700dc6b73efb1db4526862c803fcf794b56bd04aa23cd5"
     },
     {
       "id": "math-093",
-      "title": "theorem zero_le_restrict_not_measurable",
+      "title": "theorem sameRay_iff_inv_norm_smul_eq",
       "source": "mathlib4-basic",
-      "path": "Mathlib/MeasureTheory/VectorMeasure/Order.lean",
-      "first": 195,
-      "last": 196,
-      "sha256": "de8b69739739760267c83dccd9661057c8c2da6f95d3c1fac66ba41cf4904eb6"
+      "path": "Mathlib/Analysis/Normed/Module/Ray.lean",
+      "first": 84,
+      "last": 87,
+      "sha256": "5984c6e87c22d47c025e0fa2d556cbb34a9abb1a3e32e957eac620efb0018b05"
     },
     {
       "id": "math-094",
-      "title": "theorem iUnion_def",
+      "title": "lemma mersenne_mod_three",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Analysis/BoxIntegral/Partition/Tagged.lean",
-      "first": 64,
-      "last": 64,
-      "sha256": "d943a692d8ad0231ab52b215e9d512b903166a225054e08092382c7da16e76d7"
+      "path": "Mathlib/NumberTheory/LucasLehmer.lean",
+      "first": 112,
+      "last": 119,
+      "sha256": "f27c883dc087b56068ca5c6fc11c7066ac427107c88c5648232edc1e50f14728"
     },
     {
       "id": "math-095",
-      "title": "theorem map_sub",
+      "title": "lemma mul_nonneg_iff",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Algebra/Order/AbsoluteValue/Basic.lean",
-      "first": 231,
-      "last": 231,
-      "sha256": "8f3d9a1c2df15462c0641ba15a7ea45ce27e4acdebcbc11f18f128fa4eed0d4e"
+      "path": "Mathlib/Data/EReal/Operations.lean",
+      "first": 683,
+      "last": 686,
+      "sha256": "3de8352383db50f7c9ae03d11cffec2f0486b7567ca79483be0177668a2410b3"
     },
     {
       "id": "math-096",
-      "title": "lemma map_ε_comp_counit_app_unit",
+      "title": "lemma IsMinor.eq_of_ground_subset",
       "source": "mathlib4-basic",
-      "path": "Mathlib/CategoryTheory/Monoidal/Functor.lean",
-      "first": 1015,
-      "last": 1017,
-      "sha256": "3b13fe2d03c122bd96ab9159def521a7a4b1784eed09902ea9a214db94a3a62f"
+      "path": "Mathlib/Combinatorics/Matroid/Minor/Order.lean",
+      "first": 82,
+      "last": 86,
+      "sha256": "86beb2578cc039fa9106537f91229fe0c479507823eec4366c39c541aed7a473"
     },
     {
       "id": "math-097",
-      "title": "inductive Fin2",
+      "title": "lemma Icc_succ_pred_eq_Ioo",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Data/Fin/Fin2.lean",
-      "first": 38,
-      "last": 42,
-      "sha256": "ffbfd5a2d4e32e26c4abaa782ae6392903dc5d4ca48e62e7412e09fd5c32a441"
+      "path": "Mathlib/Order/Interval/Set/SuccPred.lean",
+      "first": 145,
+      "last": 150,
+      "sha256": "a3fbf22f633a07277c949e170ee42cb72cbc96e97bb211841a8b2fa9d152e808"
     },
     {
       "id": "math-098",
-      "title": "theorem mem_support_map_iff",
+      "title": "def fromZetaAut",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Probability/ProbabilityMassFunction/Constructions.lean",
-      "first": 59,
-      "last": 59,
-      "sha256": "1789f56f9f4dded32f96af815aa28ff96f3517b59b9c4726c7f299b952036c57"
+      "path": "Mathlib/NumberTheory/Cyclotomic/Gal.lean",
+      "first": 143,
+      "last": 147,
+      "sha256": "38e5909fda70c668bc46ac273f81a8f4f1bbba95b898d5eeae049f87d967f65f"
     },
     {
       "id": "math-099",
-      "title": "def Preconnected",
+      "title": "inductive SublistForall₂",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Combinatorics/SimpleGraph/Connectivity/Connected.lean",
-      "first": 244,
-      "last": 244,
-      "sha256": "89d329a35639a34ff1ecd75ab29a108597c5e24baa30ce92c393a16d772313b2"
+      "path": "Mathlib/Data/List/Forall2.lean",
+      "first": 272,
+      "last": 275,
+      "sha256": "98610b421e04fe5f70fab6b06326e166b5aa453051b2bd9dba0d9cbaa8a44767"
     },
     {
       "id": "math-100",
-      "title": "lemma mem_pair",
+      "title": "lemma predAbove_left_monotone",
       "source": "mathlib4-basic",
-      "path": "Mathlib/Data/List/Basic.lean",
-      "first": 70,
-      "last": 71,
-      "sha256": "fdce82f4ec130b9887e466b6d9667220f27dbc9b551c295042339281e593d1cf"
+      "path": "Mathlib/Order/Fin/Basic.lean",
+      "first": 251,
+      "last": 258,
+      "sha256": "5d2a75e07a1dca39256f2b0a8c5be219301efd498f2b4ed8009f4074dfa39460"
     }
   ]
 }

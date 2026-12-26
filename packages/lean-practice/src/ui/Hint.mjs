@@ -38,7 +38,6 @@ export function renderHint(root, view) {
   const correctIndex = run?.correctIndex ?? 0;
   const hasIncorrect = !!run && run.i > correctIndex;
   const pending = hasIncorrect ? '' : (run?.pending ?? '');
-  board.classList.toggle('has-symbol-hint', symbolWork && !hasIncorrect);
   const announcement = root.querySelector('#hint-announcement');
   if (hasIncorrect && announcement && announcedErrors.get(root) !== run.generation) {
     announcement.textContent = '誤打です。BS で入力境界に戻れます。';

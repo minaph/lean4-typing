@@ -73,6 +73,28 @@ export function createBoard(root) {
     tooltip.hidden = false;
     reposition();
   }
+  function positionPending() {
+    if (!pendingNode?.classList.contains('pending-inline')) return;
+    const index = latestView?.currentIndex ?? latestView?.run?.i ?? 0;
+    const anchor = spans[index]?.getBoundingClientRect();
+    if (!anchor) return;
+    const box = surface.getBoundingClientRect();
+    const x = anchor.left - box.left + surface.scrollLeft;
+    const y = anchor.top - box.top + surface.scrollTop;
+    const maxX = surface.scrollLeft + surface.clientWidth - pendingNode.offsetWidth - 4;
+    pendingNode.style.left = `${Math.max(surface.scrollLeft + 2, Math.min(x, maxX))}px`;
+    pendingNode.style.top = `${y}px`;
+  }
+  function positionEndCaret() {
+    const run = latestView?.run;
+    const index = latestView?.currentIndex ?? run?.i ?? 0;
+    if (!run || run.phase === 'done' || index < spans.length || !spans.length) return;
+    const rect = spans.at(-1).getBoundingClientRect();
+    const bounds = surface.getBoundingClientRect();
+    surface.style.setProperty('--end-caret-x', `${rect.right - bounds.left + surface.scrollLeft}px`);
+    surface.style.setProperty('--end-caret-y', `${rect.top - bounds.top + surface.scrollTop}px`);
+  }
+  function handleResize() { reposition(); positionPending(); positionEndCaret(); }
   function bindSurfaceEvents() {
     surface.addEventListener('pointerover', event => {
       const span = event.target.closest?.('.code-unit[data-unit-index]');
@@ -84,8 +106,8 @@ export function createBoard(root) {
       if (leaving && leaving !== entering) hideTooltip();
     });
     surface.addEventListener('scroll', reposition, { passive: true });
-    surface.ownerDocument.defaultView?.addEventListener('resize', reposition, { passive: true });
-    surface.ownerDocument.fonts?.ready?.then(reposition);
+    surface.ownerDocument.defaultView?.addEventListener('resize', handleResize, { passive: true });
+    surface.ownerDocument.fonts?.ready?.then(handleResize);
   }
   function replaceSurface(view) {
     const fresh = surface.cloneNode(true);
@@ -142,7 +164,10 @@ export function createBoard(root) {
         pendingNode.setAttribute('aria-hidden', 'true');
         pendingNode.hidden = false;
         pendingNode.textContent = pending;
-        if (spans[next]?.parentNode === code) code.insertBefore(pendingNode, spans[next]);
+        if (spans[next]?.parentNode === code) {
+          code.insertBefore(pendingNode, spans[next]);
+          positionPending();
+        }
       }
     } else {
       if (pendingNode) {
@@ -177,7 +202,9 @@ export function createBoard(root) {
       const inSpaceRun = units[i] === ' ' && ((i > correctIndex && units[i - 1] === ' ') || (i + 1 < next && units[i + 1] === ' '));
       spans[i].classList.toggle('is-error-space-run', inSpaceRun);
     }
-    surface.classList.toggle('at-end', next >= spans.length && run?.phase !== 'done');
+    const atEnd = next >= spans.length && run?.phase !== 'done';
+    surface.classList.toggle('at-end', atEnd);
+    if (atEnd) positionEndCaret();
     surface.classList.toggle('has-pending', Boolean(pending));
     pendingNode?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     reposition();

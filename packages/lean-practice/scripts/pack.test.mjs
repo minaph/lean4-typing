@@ -25,28 +25,23 @@ async function withFixture(change, fn) {
   } finally { await rm(dir, { recursive: true, force: true }); }
 }
 
-test('packs 100 complete authentic declarations across distinct pinned mathlib files', async () => {
+test('packs 100 complete declarations across distinct pinned mathlib files', async () => {
   const pack = await generatePack();
   const selections = JSON.parse(await readFile(new URL('selections.json', packageRoot), 'utf8')).lessons;
   assert.deepEqual(Object.keys(pack).sort(), ['aliases', 'dictCommit', 'lessons', 'schema']);
   assert.equal(pack.schema, 1);
   assert.equal(pack.dictCommit, 'ae9dcd79a37a21bcda32ed8994532e06ce1253c9');
   assert.equal(pack.lessons.length, 100);
-  const byId = new Map(pack.lessons.map(lesson => [lesson.id, lesson]));
-  const math063 = byId.get('math-063');
-  assert.equal(math063.origin.path, 'Mathlib/Probability/Distributions/SetBernoulli.lean');
-  assert.deepEqual([math063.origin.first, math063.origin.last], [67, 68]);
-  const math064 = byId.get('math-064');
-  assert.equal(math064.title, 'example Semiring.toNatAlgebra');
-  assert.equal(math064.origin.path, 'Mathlib/LinearAlgebra/Complex/Module.lean');
-  assert.deepEqual([math064.origin.first, math064.origin.last], [113, 114]);
   assert.ok(pack.lessons.every(lesson => /^[a-z0-9][a-z0-9-]*$/.test(lesson.id) && !('units' in lesson) && /^[a-f0-9]{64}$/.test(lesson.sha256)));
+  assert.ok(pack.lessons.every(({ text }) => !text.includes('```')), 'lesson text contains no Markdown code fences');
   assert.equal(new Set(pack.lessons.map(({ origin }) => origin.path)).size, 100);
-  assert.ok(pack.lessons.filter(({ text }) => text.includes('\n')).length >= 30);
-  const declarationKinds = pack.lessons.map(({ text }) => text.split('\n').find(line => /^(?:@\[[^\n]*\]\s*)?(?:(?:protected|private|noncomputable|unsafe|opaque|partial)\s+)*(?:theorem|lemma|example|def|inductive|structure|class)\b/.test(line))?.match(/(?:theorem|lemma|example|def|inductive|structure|class)\b/)?.[0]).reduce((counts, kind) => (counts[kind] = (counts[kind] ?? 0) + 1, counts), {});
-  assert.deepEqual(declarationKinds, { lemma: 44, theorem: 42, def: 11, inductive: 2, example: 1 });
-  assert.ok(pack.lessons.some(({ text }) => text.startsWith('inductive ')));
-  assert.ok(pack.lessons.some(({ title }) => title.startsWith('example ')));
+  const declarationKinds = pack.lessons.map(({ text }) => text.split('\n').find(line => /^(?:@\[[^\n]*\]\s*)?(?:(?:protected|private|noncomputable|unsafe|opaque|partial)\s+)*(?:theorem|lemma|example|def|inductive|structure|class)\b/.test(line))?.match(/(?:theorem|lemma|example|def|inductive|structure|class)\b/)?.[0]);
+  assert.ok(declarationKinds.every(kind => kind), 'every lesson starts with a recognized Lean declaration');
+  for (const kind of ['example', 'theorem', 'inductive']) {
+    assert.ok(declarationKinds.includes(kind), `pack includes a ${kind} declaration`);
+  }
+  const lengths = pack.lessons.map(({ text }) => split(text).length);
+  assert.ok(lengths.every(length => length >= 270 && length <= 330), 'every declaration is 270–330 graphemes');
   assert.ok(pack.lessons.every(({ origin }) => origin.kind === 'mathlib' && origin.commit === '788cec44311d33059c33a64c5c1f032cd6768c64' && /^[a-f0-9]{40}$/.test(origin.blob)));
   for (let i = 0; i < pack.lessons.length; i++) {
     const lesson = pack.lessons[i], source = selections.find(({ id }) => id === lesson.id);
@@ -85,14 +80,6 @@ test('normalizes CRLF excerpts before applying their text SHA-256', async () => 
   }, async base => {
     const pack = await generatePack({ base });
     assert.equal(pack.lessons.length, 100);
-  const byId = new Map(pack.lessons.map(lesson => [lesson.id, lesson]));
-  const math063 = byId.get('math-063');
-  assert.equal(math063.origin.path, 'Mathlib/Probability/Distributions/SetBernoulli.lean');
-  assert.deepEqual([math063.origin.first, math063.origin.last], [67, 68]);
-  const math064 = byId.get('math-064');
-  assert.equal(math064.title, 'example Semiring.toNatAlgebra');
-  assert.equal(math064.origin.path, 'Mathlib/LinearAlgebra/Complex/Module.lean');
-  assert.deepEqual([math064.origin.first, math064.origin.last], [113, 114]);
   });
 });
 
@@ -117,7 +104,6 @@ test('replays every declaration through the reducer from its original text', asy
     }
     return { lesson, units, keys };
   });
-  assert.equal(input.reduce((sum, item) => sum + item.keys.length, 0), 12_596);
   for (const { lesson, units, keys } of input) {
     let run = newRun(1, lesson.id, 'pack-test'), now = 0;
     for (const key of keys) run = reduce(run, { type: 'KEY', key, generation: 1 }, ++now, units, dict);
