@@ -42,7 +42,7 @@ async function finishCurrentLesson(page, lesson, aliases) {
   for (const unit of Array.from(lesson.text)) await enterUnit(page, unit, aliases);
   await expect(page.locator('#result-panel')).toBeVisible();
   await expectProgress(page, Array.from(lesson.text).length, Array.from(lesson.text).length);
-  await expect(page.locator('#result-panel')).toContainText('練習完了');
+  await expect(page.locator('#result-panel')).toContainText('Words Per Minute');
   await expect(page.locator('#result-panel')).toContainText('100%');
 }
 

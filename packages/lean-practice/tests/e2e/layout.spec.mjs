@@ -153,10 +153,12 @@ test('折返し境界で打鍵・略記途中・Backspace後も各本文文字�
   await expectRowsUnchanged();
   await page.keyboard.press('Enter');
   await expectRowsUnchanged();
-  for (const key of tail) {
+  for (const key of tail.slice(0, -1)) {
     await page.keyboard.press(key === ' ' ? 'Space' : key);
     await expectRowsUnchanged();
   }
+  await page.keyboard.press(tail.at(-1));
+  await expect(page.locator('#result-panel')).toBeVisible();
 });
 
 test('旧先頭題のASCII相当で単語境界と空白の行を毎打鍵維持する', async ({ page }) => {
@@ -171,11 +173,13 @@ test('旧先頭題のASCII相当で単語境界と空白の行を毎打鍵維持
   const rowPositions = () => page.locator('#code-content .code-unit').evaluateAll(nodes =>
     nodes.map(node => Math.round((node.getBoundingClientRect().top + node.closest('#practice-board').scrollTop) * 10) / 10));
   const baseline = await rowPositions();
-  for (const unit of units) {
+  for (const unit of units.slice(0, -1)) {
     if (unit === ' ') await page.keyboard.press('Space');
     else await page.keyboard.press(unit);
     expect(await rowPositions()).toEqual(baseline);
   }
+  await page.keyboard.press(units.at(-1));
+  await expect(page.locator('#result-panel')).toBeVisible();
 });
 
 test('SpeedTyper layout: keeps the original palette and code font without old decorations', async ({ page }) => {

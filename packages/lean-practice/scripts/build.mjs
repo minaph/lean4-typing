@@ -53,7 +53,11 @@ for (const file of files) {
   await writeFile(outputPath, contents);
 }
 
+const chart = await readFile(path.join(root, 'node_modules/chart.js/dist/chart.min.js'));
+const chartFile = `chart.${sha256(chart)}.js`;
+await writeFile(path.join(dist, chartFile), chart);
 let html = await readFile(path.join(root, 'index.html'), 'utf8');
+html = html.replace('./chart.js', `./${chartFile}`);
 html = html.replace('./src/app.mjs', `./src/${runtimeHash}/app.${runtimeHash}.mjs`);
 await writeFile(path.join(dist, 'index.html'), html);
 let css = await readFile(path.join(root, 'theme.css'), 'utf8');
@@ -70,4 +74,5 @@ await writeFile(path.join(dist, 'index.html'), html);
 await mkdir(path.join(dist, 'fonts'), { recursive: true });
 await cp(path.join(root, 'fonts', 'fira-code.woff2'), path.join(dist, 'fonts', 'fira-code.woff2'));
 await cp(path.join(root, 'licenses'), path.join(dist, 'licenses'), { recursive: true, errorOnExist: true });
+await cp(path.join(root, 'node_modules/chart.js/LICENSE.md'), path.join(dist, 'licenses/chart.js-LICENSE.md'));
 console.log(`Built lean-practice (pack ${packHash}, runtime ${runtimeHash}).`);

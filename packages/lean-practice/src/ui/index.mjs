@@ -1,16 +1,14 @@
 import { resumeOnKey } from './Pause.mjs';
+import { showResults } from './Results.mjs';
 import { createBoard } from './Board.mjs';
 import { renderHint } from './Hint.mjs';
 
 const byId = (root, id) => root.querySelector(`#${id}`);
 const hidden = (root, id, value) => { const node = byId(root, id); if (node) node.hidden = !value; };
 
-function duration(ms = 0) {
-  const seconds = Math.floor(ms / 1000);
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
-}
-
 export function mountUI({ root, actions }) {
+  const result = byId(root, 'result-panel');
+  let chart;
   const updateBoard = createBoard(root);
   const symbolDialog = byId(root, 'symbol-dialog');
   const symbolButton = byId(root, 'symbol-list-toggle');
@@ -34,6 +32,13 @@ export function mountUI({ root, actions }) {
   const resume = () => act('resume', { generation: view.generation, source: 'button' });
   on(byId(root, 'resume-button'), 'click', resume);
   on(root.ownerDocument, 'keydown', event => resumeOnKey(event, root, resume), true);
+  on(result, 'keydown', event => {
+    if (event.key !== 'Tab' || event.altKey || event.metaKey || event.ctrlKey) return;
+    event.preventDefault();
+    if (event.repeat) return;
+    if (event.shiftKey) byId(root, 'retry-button').focus();
+    else act('next');
+  });
   on(byId(root, 'retry-button'), 'click', () => act('retry'));
   on(byId(root, 'next-button'), 'click', () => act('next'));
   on(byId(root, 'reload-button'), 'click', () => act('reloadPack'));
@@ -89,7 +94,7 @@ export function mountUI({ root, actions }) {
     symbolReturn = null;
     if (!returned || returned.generation !== view.generation || root.ownerDocument.hidden) return;
     if (returned.wasDone) {
-      byId(root, 'practice-board')?.focus();
+      result.focus();
     } else if (returned.wasActive && view.canResumeSymbols !== false) {
       act('resume', { generation: returned.generation, source: 'symbols' });
       byId(root, 'practice-board')?.focus();
@@ -132,21 +137,22 @@ export function mountUI({ root, actions }) {
     hidden(root, 'next-button', phase === 'done' && Boolean(view.pack?.lessons?.length));
     hidden(root, 'reload-button', view.status === 'error');
     if (symbolButton) symbolButton.disabled = view.status !== 'ready' || !view.pack;
-    const next = byId(root, 'next-button');
-    if (next) next.textContent = '次へ';
 
     const error = byId(root, 'error-panel');
     if (error) {
       error.hidden = !view.error;
       error.textContent = view.error || '';
     }
-    const result = byId(root, 'result-panel');
-    if (!result) return;
-    result.hidden = phase !== 'done';
-    if (phase === 'done') {
-      const total = view.units?.length ?? Array.from(view.lesson?.text || '').length;
-      const ratio = view.run.ok + view.run.bad ? Math.round(view.run.ok / (view.run.ok + view.run.bad) * 100) : null;
-      result.innerHTML = `<div class="result-heading">練習完了</div><div class="result-stats"><div><b>${total}</b><small>文字</small></div><div><b>${view.run.ok}</b><small>受理打鍵</small></div><div><b>${duration(view.run.activeMs)}</b><small>練習時間</small></div><div><b>${view.run.bad}</b><small>誤打</small></div><div><b>${ratio == null ? '—' : `${ratio}%`}</b><small>受理率</small></div></div><p>Tab で次へ</p>`;
+    const done = phase === 'done';
+    root.querySelector('.code-card').hidden = done;
+    if (done && result.hidden) {
+      result.hidden = false;
+      chart = showResults(result, view);
+      result.focus();
+    } else if (!done && !result.hidden) {
+      chart?.destroy();
+      chart = null;
+      result.hidden = true;
     }
   }
 
@@ -161,5 +167,5 @@ export function mountUI({ root, actions }) {
     renderControls();
   }
 
-  return { render, destroy() { listeners.forEach(remove => remove()); } };
+  return { render, destroy() { chart?.destroy(); listeners.forEach(remove => remove()); } };
 }

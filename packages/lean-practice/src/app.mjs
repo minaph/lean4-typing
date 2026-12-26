@@ -24,6 +24,7 @@ export function createApp({ root = document.querySelector('#app') } = {}) {
   if (!root) throw new Error('練習画面を表示できません。');
   let generation = 0;
   let lessonUnits = [];
+  let completionTimes = [];
   let pack = null;
   let dict = createDict([]);
   let run = null;
@@ -50,7 +51,7 @@ export function createApp({ root = document.querySelector('#app') } = {}) {
     const units = lesson && lesson.id === run?.lessonId ? lessonUnits : [];
     const currentUnit = run ? lessonUnits[run.i] ?? '' : '';
     return {
-      status, pack, run, lesson, units, dict, currentUnit, currentIndex: run?.i ?? 0,
+      status, pack, run, lesson, units, dict, completionTimes, currentUnit, currentIndex: run?.i ?? 0,
       hint: { names: dict.names(currentUnit), candidates: dict.candidates(currentUnit, run?.pending ?? ''), isExact: dict.isExact(currentUnit, run?.pending ?? '') },
       error, generation,
       canResumeSymbols: isVisible() && (run?.phase === 'done' || (run?.phase === 'paused' && !explicitResumeRequired)),
@@ -102,8 +103,18 @@ export function createApp({ root = document.querySelector('#app') } = {}) {
   function commit(event) {
     if (!run || event.generation !== generation) return false;
     const old = run;
-    const next = reduce(old, event, performance.now(), lessonUnits, dict);
+    const now = performance.now();
+    const next = reduce(old, event, now, lessonUnits, dict);
     if (next === old) return false;
+    // Keep only the active time at each confirmed position, never the keys.
+    if (next.correctIndex < old.correctIndex) completionTimes.length = next.correctIndex;
+    if (next.correctIndex > old.correctIndex) {
+      const elapsed = next.activeMs + (next.since == null ? 0 : now - next.since);
+      for (let i = old.correctIndex; i < next.correctIndex; i++) {
+        // Enter skips indentation. A symbol confirmed with Space counts both units.
+        completionTimes[i] = i > old.correctIndex && lessonUnits[old.correctIndex] === '\n' ? null : elapsed;
+      }
+    }
     run = next;
     if (event.type === 'KEY') error = '';
     render();
@@ -116,6 +127,7 @@ export function createApp({ root = document.querySelector('#app') } = {}) {
     boardAbort = null;
     generation++;
     selectedIndex = index;
+    completionTimes = [];
     lessonUnits = split(pack.lessons[index].text);
     run = newRun(generation, pack.lessons[index].id, PACK_HASH);
     explicitResumeRequired = false;

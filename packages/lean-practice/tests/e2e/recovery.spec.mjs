@@ -73,10 +73,8 @@ test('E06: blur と非表示の重複停止後も未確定列を保って再開�
   await page.keyboard.press('Space');
   await type(page, 'n');
   await expect(page.locator('#result-panel')).toBeVisible();
-  const durationText = await page.locator('.result-stats').innerText();
-  const duration = durationText.match(/(\d+):(\d{2})/);
-  expect(duration, durationText).not.toBeNull();
-  expect(Number(duration[1]) * 60 + Number(duration[2])).toBeLessThan(60);
+  await expect(page.locator('#result-time')).toHaveText(/^\d{1,2}s$/);
+  expect(parseInt(await page.locator('#result-time').textContent(), 10)).toBeLessThan(60);
 });
 
 test('E07: completed lesson Tab transitions isolate the old board generation', async ({ page }) => {

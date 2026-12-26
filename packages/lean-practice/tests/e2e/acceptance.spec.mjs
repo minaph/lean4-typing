@@ -32,9 +32,12 @@ test('E01: all は Space で確定し、全21打で deterministic drill を完�
   await typeKeys(page, ['n', 'Space', ':', 'Space', 'Backslash', 'N', 'Enter', ',', 'Space', 'n', 'Space', 'Backslash', 'l', 'e', 'Space', 'n']);
   await expectProgress(page, /14\s*\/\s*14/);
   await expect(page.locator('#result-panel')).toBeVisible();
-  await expect(page.locator('#result-panel')).toContainText('21');
-  await expect(page.locator('#result-panel')).toContainText('受理打鍵');
-  await expect(page.locator('#result-panel')).toContainText('誤打');
+  await expect(board(page)).toBeHidden();
+  await expect(page.locator('#result-panel')).toBeFocused();
+  await expect(page.locator('.result-stats dt')).toHaveText(['words per minute', 'accuracy', 'time', 'mistakes']);
+  await expect(page.locator('#result-accuracy')).toHaveText('100%');
+  await expect(page.locator('#result-mistakes')).toHaveText('0');
+  await expect(page.locator('.result-chart canvas')).toBeVisible();
 });
 
 test('E02: α → 𝔽 の各記号は Enter まで進まず、途中の a では位置を保つ', async ({ page }) => {
@@ -251,3 +254,33 @@ async function expectTooltipNearAnchor(page, tooltip, index) {
   const distance = Math.hypot(tipBox.x - anchorBox.x, tipBox.y - anchorBox.y);
   expect(distance).toBeLessThan(180);
 }
+
+test('SpeedTyper pause and results exclude pause time, undone input and auto-indentation', async ({ page }) => {
+  await page.clock.install();
+  await openFixture(page, 'a\n  β c', [['beta', 'β']]);
+  await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 1000)));
+  await typeKeys(page, ['a', 'Escape']);
+  await expect(page.locator('#resume-button')).toHaveText('Click or press any key to focus');
+  await expect(board(page).locator('pre')).toHaveCSS('filter', 'blur(4px)');
+  await expect(hint(page)).toBeHidden();
+  await page.clock.fastForward(60_000);
+  await page.keyboard.press('x');
+  await expect(board(page)).toBeFocused();
+  await expect(board(page).locator('pre')).toHaveCSS('filter', 'none');
+  await expectProgress(page, /1\s*\/\s*7/);
+  await page.clock.fastForward(1000);
+  await typeKeys(page, ['Enter', 'Backspace', 'Enter', 'Backslash', 'b', 'e', 't', 'a', 'Space', 'x', 'Backspace']);
+  await page.clock.fastForward(1000);
+  await page.keyboard.press('c');
+  await expect(page.locator('#result-time')).toHaveText('2s');
+  await expect(page.locator('#result-wpm')).toHaveText('30');
+  await expect(page.locator('#result-mistakes')).toHaveText('1');
+  await expect(page.locator('#result-accuracy')).toHaveText('83%');
+  const speeds = await page.locator('canvas').evaluate(canvas => Chart.getChart(canvas).data.datasets[0].data);
+  expect(speeds).toEqual([48, 30]);
+  await page.keyboard.press('Shift+Tab');
+  await expect(page.locator('#retry-button')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(board(page)).toBeFocused();
+  await expect(page.locator('#result-panel')).toBeHidden();
+});

@@ -7,6 +7,7 @@
     <link rel="icon" href="data:," />
     <title>Lean 4 記号練習</title>
     <link rel="stylesheet" href="./theme.css" />
+    <script defer src="./chart.js"></script>
     <script type="module" src="./src/app.mjs"></script>
   </head>
   <body>
@@ -28,6 +29,26 @@
       </section>
       <span id="hint-announcement" class="visually-hidden" aria-live="polite" aria-atomic="true"></span>
 
+      <section id="result-panel" class="result-panel" lang="en" hidden tabindex="-1" aria-labelledby="result-title" aria-keyshortcuts="Tab">
+        <h2 id="result-title">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <rect width="20" height="20" rx="3" fill="currentColor"/>
+            <path d="M5 15V9 M10 15V5 M15 15V11" stroke="#0e0e11" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          result
+        </h2>
+        <dl class="result-stats">
+          <div><dt>words per minute</dt><dd id="result-wpm"></dd></div>
+          <div><dt>accuracy</dt><dd id="result-accuracy"></dd></div>
+          <div><dt>time</dt><dd id="result-time"></dd></div>
+          <div><dt>mistakes</dt><dd id="result-mistakes"></dd></div>
+        </dl>
+        <div class="result-chart">
+          <h3>Words Per Minute</h3>
+          <div><canvas role="img" aria-label="Words per minute by second"></canvas></div>
+        </div>
+      </section>
+
       <footer class="play-footer" aria-label="練習操作">
         <button id="symbol-list-toggle" class="symbols-button" type="button">Symbols</button>
         <button id="retry-button" class="action-button" type="button" hidden>もう一度練習</button>
@@ -35,7 +56,6 @@
         <button id="reload-button" class="action-button" type="button" hidden>もう一度読み込む</button>
       </footer>
 
-      <section id="result-panel" class="result-panel" hidden aria-live="polite"></section>
       <div id="error-panel" class="error-panel" role="alert" hidden></div>
 
       <dialog id="symbol-dialog" class="reference-dialog" aria-labelledby="symbol-dialog-title">
